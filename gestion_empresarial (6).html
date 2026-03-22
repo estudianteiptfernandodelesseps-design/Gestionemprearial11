@@ -1,0 +1,2408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestión Empresarial XP | MEDUCA Panamá</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Oxanium:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════
+   VARIABLES & RESET
+═══════════════════════════════════ */
+:root{
+  --bg:#030712;
+  --bg1:#060d1a;
+  --bg2:#080f20;
+  --bg3:#0c1628;
+  --neon-cyan:#00fff7;
+  --neon-green:#39ff14;
+  --neon-pink:#ff2d78;
+  --neon-orange:#ff6b00;
+  --neon-purple:#bf00ff;
+  --neon-yellow:#ffe600;
+  --glow-cyan:rgba(0,255,247,0.15);
+  --glow-green:rgba(57,255,20,0.12);
+  --glow-pink:rgba(255,45,120,0.15);
+  --glass:rgba(255,255,255,0.04);
+  --glass2:rgba(255,255,255,0.07);
+  --border:rgba(0,255,247,0.12);
+  --border2:rgba(255,255,255,0.06);
+  --text:#f0f4ff;
+  --muted:#8a9ab8;
+  --font-game:'Oxanium',sans-serif;
+  --font-head:'Rajdhani',sans-serif;
+  --font-body:'Inter',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* ═══ CUSTOM CURSOR ═══ */
+.cursor{
+  width:12px;height:12px;
+  background:var(--neon-cyan);
+  border-radius:50%;
+  position:fixed;
+  pointer-events:none;
+  z-index:99999;
+  transition:transform .1s;
+  mix-blend-mode:difference;
+  box-shadow:0 0 10px var(--neon-cyan),0 0 20px var(--neon-cyan);
+}
+.cursor-ring{
+  width:36px;height:36px;
+  border:1.5px solid var(--neon-cyan);
+  border-radius:50%;
+  position:fixed;
+  pointer-events:none;
+  z-index:99998;
+  transition:all .18s ease;
+  opacity:.6;
+}
+
+/* ═══ SCROLLBAR ═══ */
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--neon-cyan),var(--neon-purple));border-radius:2px;}
+
+/* ═══ SCANLINES OVERLAY ═══ */
+body::after{
+  content:'';
+  position:fixed;
+  inset:0;
+  background:repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.03) 2px,
+    rgba(0,0,0,0.03) 4px
+  );
+  pointer-events:none;
+  z-index:9998;
+}
+
+/* ═══════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(3,7,18,0.92);
+  backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+}
+nav::after{
+  content:'';position:absolute;bottom:-1px;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--neon-cyan),var(--neon-purple),transparent);
+  animation:navline 3s linear infinite;
+}
+@keyframes navline{0%{opacity:.4;}50%{opacity:1;}100%{opacity:.4;}}
+.nav-in{max-width:1300px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:62px;padding:0 2rem;}
+.nav-logo{
+  font-family:var(--font-game);font-weight:800;font-size:1.1rem;
+  background:linear-gradient(135deg,var(--neon-cyan),var(--neon-purple));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  letter-spacing:2px;text-transform:uppercase;
+}
+.nav-logo .xp{
+  font-size:.7rem;vertical-align:super;
+  background:var(--neon-yellow);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.nav-links{display:flex;gap:.2rem;list-style:none;}
+.nav-links a{
+  font-family:var(--font-game);font-size:.7rem;font-weight:600;
+  color:var(--muted);text-decoration:none;
+  padding:.35rem .75rem;border-radius:4px;
+  letter-spacing:1px;text-transform:uppercase;
+  transition:all .2s;border:1px solid transparent;
+}
+.nav-links a:hover{
+  color:var(--neon-cyan);
+  border-color:rgba(0,255,247,.25);
+  background:rgba(0,255,247,.06);
+  text-shadow:0 0 8px var(--neon-cyan);
+}
+.nav-right{display:flex;align-items:center;gap:1rem;}
+.nav-xp{
+  font-family:var(--font-game);font-size:.72rem;font-weight:700;
+  color:var(--neon-yellow);
+  text-shadow:0 0 8px var(--neon-yellow);
+  letter-spacing:1px;
+}
+.hbg{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.hbg span{width:24px;height:2px;background:var(--neon-cyan);border-radius:2px;transition:.3s;}
+
+/* ═══════════════════════════════════
+   HERO
+═══════════════════════════════════ */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;position:relative;overflow:hidden;
+  padding-top:62px;
+}
+/* HERO BG IMAGE */
+.hero-img{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1521737852567-6949f3f9f2b5?w=1600&q=80&fit=crop') center/cover no-repeat;
+  filter:brightness(.18) saturate(1.5);
+  z-index:0;
+}
+.hero-overlay{
+  position:absolute;inset:0;z-index:1;
+  background:
+    radial-gradient(ellipse 70% 60% at 20% 50%,rgba(0,255,247,.12) 0%,transparent 60%),
+    radial-gradient(ellipse 60% 70% at 80% 30%,rgba(191,0,255,.15) 0%,transparent 60%),
+    linear-gradient(180deg,rgba(3,7,18,0) 0%,rgba(3,7,18,.7) 70%,var(--bg) 100%);
+}
+/* Grid lines */
+.hero-grid{
+  position:absolute;inset:0;z-index:1;
+  background-image:
+    linear-gradient(rgba(0,255,247,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,255,247,.04) 1px,transparent 1px);
+  background-size:50px 50px;
+  animation:gridmove 20s linear infinite;
+}
+@keyframes gridmove{0%{background-position:0 0;}100%{background-position:50px 50px;}}
+
+.hero-c{position:relative;z-index:2;text-align:center;padding:2rem;max-width:900px;}
+
+/* Level badge */
+.hero-level{
+  display:inline-flex;align-items:center;gap:.6rem;
+  background:rgba(0,255,247,.06);
+  border:1px solid rgba(0,255,247,.3);
+  border-radius:4px;
+  padding:.4rem 1.2rem;
+  font-family:var(--font-game);font-size:.72rem;font-weight:700;
+  color:var(--neon-cyan);letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:2rem;
+  animation:fadeIn 1s ease;
+}
+.level-dot{width:8px;height:8px;border-radius:50%;background:var(--neon-green);box-shadow:0 0 8px var(--neon-green);animation:blink 1.5s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+
+.hero-h1{
+  font-family:var(--font-game);font-weight:800;
+  font-size:clamp(3rem,9vw,6.5rem);
+  line-height:.9;letter-spacing:-1px;
+  margin-bottom:1.5rem;
+  animation:heroIn 1s ease .2s both;
+}
+@keyframes heroIn{from{opacity:0;transform:translateY(40px) scale(.95);}to{opacity:1;transform:none;}}
+.h1-line1{
+  display:block;color:var(--text);
+  text-shadow:0 0 40px rgba(255,255,255,.1);
+}
+.h1-line2{
+  display:block;
+  background:linear-gradient(135deg,var(--neon-cyan) 0%,var(--neon-purple) 50%,var(--neon-pink) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 20px rgba(0,255,247,.3));
+  animation:textglow 3s ease-in-out infinite alternate;
+}
+@keyframes textglow{from{filter:drop-shadow(0 0 15px rgba(0,255,247,.2));}to{filter:drop-shadow(0 0 30px rgba(0,255,247,.5));}}
+
+.hero-sub{
+  font-size:1.05rem;color:var(--muted);
+  max-width:580px;margin:0 auto 3rem;
+  line-height:1.8;
+  animation:fadeIn 1s ease .5s both;
+}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:none;}}
+
+/* CTA buttons */
+.hero-btns{
+  display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;
+  animation:fadeIn 1s ease .7s both;
+}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:.6rem;
+  background:linear-gradient(135deg,var(--neon-cyan),var(--neon-purple));
+  color:#000;font-family:var(--font-game);font-weight:800;
+  font-size:.95rem;letter-spacing:2px;text-transform:uppercase;
+  padding:.9rem 2.2rem;border-radius:4px;border:none;cursor:pointer;
+  transition:all .25s;
+  box-shadow:0 0 20px rgba(0,255,247,.2),0 0 40px rgba(0,255,247,.1);
+  position:relative;overflow:hidden;
+}
+.btn-primary::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.2),transparent);
+  transform:translateX(-100%);transition:.4s;
+}
+.btn-primary:hover::before{transform:translateX(100%);}
+.btn-primary:hover{
+  transform:translateY(-3px);
+  box-shadow:0 0 30px rgba(0,255,247,.4),0 0 60px rgba(0,255,247,.2);
+}
+.btn-outline{
+  display:inline-flex;align-items:center;gap:.6rem;
+  background:transparent;
+  border:1.5px solid var(--neon-cyan);
+  color:var(--neon-cyan);
+  font-family:var(--font-game);font-weight:700;
+  font-size:.9rem;letter-spacing:2px;text-transform:uppercase;
+  padding:.9rem 2rem;border-radius:4px;cursor:pointer;
+  transition:all .25s;
+  text-shadow:0 0 8px rgba(0,255,247,.4);
+}
+.btn-outline:hover{
+  background:rgba(0,255,247,.08);
+  box-shadow:0 0 20px rgba(0,255,247,.2);
+  transform:translateY(-2px);
+}
+
+/* STATS ROW */
+.hero-stats{
+  display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;
+  margin-top:4rem;
+  animation:fadeIn 1s ease 1s both;
+}
+.stat-item{text-align:center;}
+.stat-num{
+  font-family:var(--font-game);font-size:2rem;font-weight:800;
+  background:linear-gradient(135deg,var(--neon-cyan),var(--neon-green));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  line-height:1;
+}
+.stat-label{font-size:.72rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-top:.3rem;}
+
+/* ═══════════════════════════════════
+   MODULE NAVIGATION (LEVEL SELECT)
+═══════════════════════════════════ */
+.level-select{
+  padding:5rem 2rem;
+  background:linear-gradient(180deg,var(--bg) 0%,var(--bg1) 100%);
+  border-bottom:1px solid var(--border2);
+}
+.level-select .inner{max-width:1300px;margin:0 auto;}
+.ls-title{
+  font-family:var(--font-game);font-weight:800;font-size:clamp(1.5rem,3vw,2.2rem);
+  text-align:center;margin-bottom:.5rem;
+  color:var(--text);letter-spacing:2px;text-transform:uppercase;
+}
+.ls-sub{text-align:center;color:var(--muted);font-size:.9rem;margin-bottom:3rem;letter-spacing:1px;}
+.levels-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:1rem;
+}
+.level-card{
+  background:var(--glass);
+  border:1px solid var(--border2);
+  border-radius:8px;padding:1.5rem 1rem;
+  text-align:center;cursor:pointer;
+  transition:all .3s;position:relative;overflow:hidden;
+  text-decoration:none;display:block;
+}
+.level-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--glow-cyan),transparent);
+  opacity:0;transition:.3s;
+}
+.level-card:hover::before{opacity:1;}
+.level-card:hover{
+  transform:translateY(-6px) scale(1.02);
+  border-color:var(--neon-cyan);
+  box-shadow:0 0 20px rgba(0,255,247,.15),0 10px 30px rgba(0,0,0,.5);
+}
+.lc-num{
+  font-family:var(--font-game);font-size:2.5rem;font-weight:800;
+  color:rgba(0,255,247,.15);line-height:1;margin-bottom:.5rem;
+}
+.lc-ico{font-size:1.8rem;margin-bottom:.5rem;display:block;}
+.lc-name{
+  font-family:var(--font-game);font-size:.75rem;font-weight:700;
+  color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;
+  line-height:1.4;
+}
+.lc-bar{height:3px;background:rgba(255,255,255,.06);border-radius:2px;margin-top:1rem;overflow:hidden;}
+.lc-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--neon-cyan),var(--neon-purple));width:0%;transition:width 1.5s ease;}
+
+/* ═══════════════════════════════════
+   SECTION WRAPPER — GAMER STYLE
+═══════════════════════════════════ */
+.mod-section{
+  position:relative;
+  border-bottom:1px solid var(--border2);
+  overflow:hidden;
+}
+.mod-section::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--neon-cyan),transparent);
+  opacity:.4;
+}
+.mod-bg-num{
+  position:absolute;right:-1rem;top:50%;transform:translateY(-50%);
+  font-family:var(--font-game);font-weight:800;font-size:12rem;
+  color:rgba(0,255,247,.02);line-height:1;pointer-events:none;user-select:none;
+  letter-spacing:-5px;
+}
+.mod-inner{max-width:1300px;margin:0 auto;padding:6rem 2rem;position:relative;z-index:1;}
+
+/* MODULE HEADER */
+.mod-header{display:flex;align-items:flex-start;gap:2rem;margin-bottom:3rem;flex-wrap:wrap;}
+.mod-badge{
+  flex-shrink:0;width:70px;height:70px;
+  background:linear-gradient(135deg,rgba(0,255,247,.12),rgba(191,0,255,.12));
+  border:1px solid var(--neon-cyan);border-radius:8px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:var(--font-game);
+}
+.mod-badge-lv{font-size:.6rem;color:var(--neon-cyan);letter-spacing:2px;text-transform:uppercase;}
+.mod-badge-n{font-size:1.6rem;font-weight:800;color:var(--neon-cyan);line-height:1;}
+.mod-header-text{}
+.mod-tag{
+  display:inline-flex;align-items:center;gap:.4rem;
+  font-family:var(--font-game);font-size:.65rem;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;
+  color:var(--neon-cyan);margin-bottom:.6rem;
+}
+.mod-tag::before{content:'▶';font-size:.5rem;}
+.mod-h2{
+  font-family:var(--font-game);font-weight:800;
+  font-size:clamp(1.8rem,3.5vw,3rem);
+  line-height:1;letter-spacing:1px;
+  text-transform:uppercase;margin-bottom:.8rem;
+}
+.mod-h2 .glow-c{color:var(--neon-cyan);text-shadow:0 0 20px rgba(0,255,247,.4);}
+.mod-h2 .glow-p{color:var(--neon-purple);text-shadow:0 0 20px rgba(191,0,255,.4);}
+.mod-h2 .glow-y{color:var(--neon-yellow);text-shadow:0 0 15px rgba(255,230,0,.3);}
+.mod-h2 .glow-pk{color:var(--neon-pink);text-shadow:0 0 15px rgba(255,45,120,.3);}
+.mod-desc{color:var(--muted);font-size:.95rem;line-height:1.8;max-width:680px;}
+
+/* IMAGE HERO BANNER */
+.img-banner{
+  width:100%;height:280px;border-radius:12px;overflow:hidden;
+  position:relative;margin-bottom:2.5rem;border:1px solid var(--border);
+}
+.img-banner img{width:100%;height:100%;object-fit:cover;filter:brightness(.6) saturate(1.3);}
+.img-banner-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(3,7,18,.8) 0%,transparent 50%,rgba(3,7,18,.5) 100%);
+  display:flex;align-items:center;padding:2rem;
+}
+.img-banner-text{max-width:400px;}
+.ibt-label{font-family:var(--font-game);font-size:.65rem;color:var(--neon-cyan);letter-spacing:3px;text-transform:uppercase;margin-bottom:.5rem;}
+.ibt-title{font-family:var(--font-game);font-size:1.6rem;font-weight:800;text-transform:uppercase;letter-spacing:2px;line-height:1.1;}
+.ibt-desc{font-size:.82rem;color:rgba(255,255,255,.7);margin-top:.5rem;line-height:1.6;}
+
+/* ═══ CARDS ═══ */
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem;}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem;}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem;}
+
+.gcard{
+  background:var(--glass);
+  border:1px solid var(--border2);
+  border-radius:8px;padding:1.6rem;
+  position:relative;overflow:hidden;
+  transition:all .3s;
+}
+.gcard::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--neon-cyan),var(--neon-purple));
+  transform:scaleX(0);transition:.3s;transform-origin:left;
+}
+.gcard:hover::after{transform:scaleX(1);}
+.gcard:hover{
+  transform:translateY(-4px);
+  border-color:rgba(0,255,247,.25);
+  box-shadow:0 10px 30px rgba(0,0,0,.4),0 0 20px rgba(0,255,247,.08);
+}
+.gc-icon{
+  width:48px;height:48px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;margin-bottom:1rem;
+  background:linear-gradient(135deg,rgba(0,255,247,.1),rgba(191,0,255,.1));
+  border:1px solid rgba(0,255,247,.15);
+}
+.gc-title{
+  font-family:var(--font-head);font-weight:700;
+  font-size:1.1rem;letter-spacing:.5px;margin-bottom:.5rem;color:var(--text);
+}
+.gc-body{font-size:.875rem;color:var(--muted);line-height:1.75;}
+.gc-body strong{color:var(--text);}
+.gc-body em{color:var(--neon-cyan);font-style:normal;}
+
+/* COLOR VARIANTS */
+.gc-c::after{background:linear-gradient(90deg,var(--neon-cyan),var(--neon-green));}
+.gc-p::after{background:linear-gradient(90deg,var(--neon-purple),var(--neon-pink));}
+.gc-y::after{background:linear-gradient(90deg,var(--neon-yellow),var(--neon-orange));}
+.gc-g::after{background:linear-gradient(90deg,var(--neon-green),var(--neon-cyan));}
+
+/* ═══ CALLOUT BOX ═══ */
+.callout{
+  border-radius:8px;padding:1.6rem 1.8rem;margin:2rem 0;
+  position:relative;overflow:hidden;
+}
+.callout::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+}
+.co-c{background:rgba(0,255,247,.04);border:1px solid rgba(0,255,247,.15);}
+.co-c::before{background:var(--neon-cyan);}
+.co-y{background:rgba(255,230,0,.04);border:1px solid rgba(255,230,0,.15);}
+.co-g{background:rgba(57,255,20,.04);border:1px solid rgba(57,255,20,.18);}
+.co-y::before{background:var(--neon-yellow);}
+.co-p{background:rgba(191,0,255,.06);border:1px solid rgba(191,0,255,.2);}
+.co-p::before{background:var(--neon-purple);}
+.co-pk{background:rgba(255,45,120,.04);border:1px solid rgba(255,45,120,.15);}
+.co-pk::before{background:var(--neon-pink);}
+.callout p{font-size:.92rem;line-height:1.85;color:var(--text);}
+.callout p strong{color:var(--neon-cyan);}
+.co-y p strong{color:var(--neon-yellow);}
+.co-p p strong{color:#d580ff;}
+.co-pk p strong{color:var(--neon-pink);}
+
+/* ═══ QUOTE ═══ */
+.gquote{
+  border-left:3px solid var(--neon-purple);
+  padding:1rem 1.5rem;margin:1.8rem 0;
+  background:rgba(191,0,255,.04);
+  border-radius:0 8px 8px 0;
+}
+.gquote p{font-size:1rem;color:var(--text);line-height:1.7;font-style:italic;}
+.gquote cite{display:block;font-size:.75rem;color:var(--muted);margin-top:.5rem;font-style:normal;letter-spacing:1px;}
+
+/* ═══ FLIP CARDS ═══ */
+.flip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem;}
+.flip-card{height:210px;cursor:pointer;perspective:1000px;}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .65s cubic-bezier(.4,0,.2,1);transform-style:preserve-3d;}
+.flip-card.flipped .flip-in{transform:rotateY(180deg);}
+.flip-f,.flip-b{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.4rem;text-align:center;}
+.flip-f{
+  background:var(--glass2);
+  border:1px solid var(--border2);
+  transition:border-color .3s;
+}
+.flip-card:hover .flip-f{border-color:rgba(0,255,247,.3);}
+.flip-b{
+  background:linear-gradient(135deg,rgba(0,255,247,.1),rgba(191,0,255,.1));
+  border:1px solid rgba(0,255,247,.4);
+  transform:rotateY(180deg);
+}
+.flip-fi{font-size:2.5rem;margin-bottom:.7rem;}
+.flip-f h3{font-family:var(--font-game);font-weight:700;font-size:.95rem;letter-spacing:1px;text-transform:uppercase;}
+.flip-hint{font-size:.65rem;color:var(--muted);margin-top:.5rem;letter-spacing:1px;}
+.flip-b p{font-size:.83rem;color:var(--text);line-height:1.7;}
+
+/* ═══ ORG CHART ═══ */
+.org-wrap{
+  background:var(--glass);border:1px solid var(--border);
+  border-radius:10px;padding:2.5rem;overflow-x:auto;
+}
+.org-lv{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;}
+.org-lv+.org-lv{margin-top:1.5rem;}
+.org-node{
+  background:var(--bg2);
+  border:1px solid var(--border2);
+  border-radius:6px;padding:.75rem 1.1rem;text-align:center;min-width:130px;
+  transition:all .2s;cursor:default;
+}
+.org-node:hover{border-color:var(--neon-cyan);box-shadow:0 0 12px rgba(0,255,247,.12);}
+.org-node.top{
+  background:linear-gradient(135deg,rgba(0,255,247,.1),rgba(191,0,255,.1));
+  border-color:rgba(0,255,247,.4);
+}
+.org-node.mid{border-color:rgba(191,0,255,.35);}
+.org-node.low{border-color:rgba(255,45,120,.25);font-size:.78rem;}
+.onn{font-family:var(--font-head);font-weight:700;font-size:.83rem;letter-spacing:.5px;}
+.ons{font-size:.68rem;color:var(--muted);margin-top:.2rem;}
+.org-line{display:flex;justify-content:center;margin:.25rem 0;}
+
+/* ═══ STEPS ═══ */
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;}
+.step-item{
+  background:var(--glass);border:1px solid var(--border2);
+  border-radius:8px;padding:1.4rem;
+  display:flex;gap:1rem;align-items:flex-start;
+  transition:all .25s;
+}
+.step-item:hover{border-color:rgba(0,255,247,.25);transform:translateX(4px);}
+.step-n{
+  font-family:var(--font-game);font-weight:800;font-size:2rem;
+  color:var(--neon-cyan);opacity:.25;line-height:1;flex-shrink:0;
+}
+.step-body h4{font-family:var(--font-head);font-weight:700;font-size:.95rem;margin-bottom:.3rem;letter-spacing:.5px;}
+.step-body p{font-size:.82rem;color:var(--muted);line-height:1.6;}
+
+/* ═══ COMM CARDS ═══ */
+.comm-stack{display:grid;gap:1rem;}
+.cc{
+  background:var(--glass);border-radius:8px;
+  padding:1.6rem;display:flex;gap:1.5rem;
+  align-items:flex-start;transition:all .25s;
+  border:1px solid var(--border2);
+  border-left:3px solid var(--neon-cyan);
+}
+.cc:hover{transform:translateX(6px);box-shadow:0 0 20px rgba(0,255,247,.06);}
+.cc.lat{border-left-color:var(--neon-yellow);}
+.cc.inf{border-left-color:var(--neon-pink);}
+.cc.nv{border-left-color:var(--neon-purple);}
+.cc-icon{font-size:2.2rem;flex-shrink:0;}
+.cc-body h3{font-family:var(--font-head);font-weight:700;font-size:1.1rem;margin-bottom:.5rem;letter-spacing:.5px;}
+.cc-body p{font-size:.875rem;color:var(--muted);line-height:1.75;}
+.cc-sub{margin-top:.7rem;font-size:.82rem;color:var(--text);border-top:1px solid var(--border2);padding-top:.7rem;line-height:1.75;}
+.badge{
+  display:inline-block;font-size:.65rem;font-weight:700;
+  letter-spacing:1.5px;text-transform:uppercase;
+  padding:.2rem .7rem;border-radius:3px;margin:.3rem .2rem 0 0;
+  font-family:var(--font-game);
+}
+.bc{background:rgba(0,255,247,.1);color:var(--neon-cyan);}
+.by{background:rgba(255,230,0,.1);color:var(--neon-yellow);}
+.bp{background:rgba(255,45,120,.1);color:var(--neon-pink);}
+.bv{background:rgba(191,0,255,.15);color:#d580ff;}
+
+/* ═══ LEADER CARDS ═══ */
+.leader-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;}
+.lc{
+  background:var(--glass);border:1px solid var(--border2);
+  border-radius:8px;padding:1.8rem;
+  transition:all .3s;position:relative;overflow:hidden;
+}
+.lc::before{
+  content:'';position:absolute;inset:0;opacity:0;transition:.3s;
+  background:linear-gradient(135deg,rgba(0,255,247,.04),transparent);
+}
+.lc:hover::before{opacity:1;}
+.lc:hover{transform:translateY(-6px);box-shadow:0 15px 40px rgba(0,0,0,.4);}
+.lc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;}
+.l1::after{background:var(--neon-pink);}
+.l2::after{background:var(--neon-cyan);}
+.l3::after{background:var(--neon-yellow);}
+.l4::after{background:var(--neon-purple);}
+.l5::after{background:linear-gradient(90deg,var(--neon-cyan),var(--neon-purple));}
+.lc-em{font-size:2.8rem;display:block;margin-bottom:.8rem;}
+.lc-name{font-family:var(--font-game);font-weight:700;font-size:1rem;letter-spacing:1px;text-transform:uppercase;margin-bottom:.5rem;}
+.lc-def{font-size:.83rem;color:var(--muted);line-height:1.65;margin-bottom:.7rem;}
+.lc-ven{font-size:.78rem;color:var(--neon-green);margin-bottom:.3rem;}
+.lc-des{font-size:.78rem;color:var(--neon-pink);}
+.lc-per{
+  display:inline-flex;align-items:center;gap:.4rem;
+  font-size:.72rem;background:rgba(255,255,255,.04);
+  border-radius:3px;padding:.3rem .7rem;color:var(--muted);margin-top:.7rem;
+  font-family:var(--font-game);letter-spacing:.5px;
+}
+
+/* ═══ MASLOW ═══ */
+.maslow-wrap{
+  background:var(--glass);border:1px solid var(--border);
+  border-radius:10px;padding:2rem;margin:1.5rem 0;
+}
+.maslow{display:flex;flex-direction:column;align-items:center;gap:.5rem;}
+.ml{
+  border-radius:6px;display:flex;align-items:center;justify-content:center;
+  gap:1rem;padding:1rem 1.5rem;cursor:pointer;
+  transition:all .2s;position:relative;
+}
+.ml:hover{transform:scale(1.03);filter:brightness(1.3);}
+.ml span{font-family:var(--font-head);font-weight:700;font-size:.88rem;letter-spacing:.5px;}
+.m5{width:100%;background:linear-gradient(135deg,rgba(191,0,255,.25),rgba(191,0,255,.08));border:1px solid rgba(191,0,255,.4);}
+.m4{width:86%;background:linear-gradient(135deg,rgba(0,255,247,.18),rgba(0,255,247,.05));border:1px solid rgba(0,255,247,.3);}
+.m3{width:70%;background:linear-gradient(135deg,rgba(255,230,0,.18),rgba(255,230,0,.05));border:1px solid rgba(255,230,0,.3);}
+.m2{width:55%;background:linear-gradient(135deg,rgba(255,45,120,.18),rgba(255,45,120,.05));border:1px solid rgba(255,45,120,.3);}
+.m1{width:40%;background:linear-gradient(135deg,rgba(255,107,0,.22),rgba(255,107,0,.06));border:1px solid rgba(255,107,0,.4);}
+.ml-tip{
+  display:none;position:absolute;top:-68px;left:50%;transform:translateX(-50%);
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:6px;padding:.6rem 1rem;font-size:.78rem;
+  white-space:nowrap;z-index:10;color:var(--text);text-align:center;
+  min-width:200px;
+  font-family:var(--font-body);
+}
+.ml:hover .ml-tip{display:block;}
+
+/* ═══ TABLE ═══ */
+.gtable{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:.875rem;}
+.gtable th{
+  background:rgba(0,255,247,.06);color:var(--neon-cyan);
+  font-family:var(--font-game);font-weight:700;
+  padding:.9rem 1.2rem;text-align:left;
+  border-bottom:1px solid rgba(0,255,247,.2);
+  letter-spacing:1px;font-size:.78rem;text-transform:uppercase;
+}
+.gtable td{
+  padding:.85rem 1.2rem;border-bottom:1px solid var(--border2);
+  color:var(--muted);line-height:1.6;vertical-align:top;
+}
+.gtable td strong{color:var(--text);}
+.gtable tr:hover td{background:rgba(0,255,247,.02);}
+
+/* ═══ SEMAPHORE ═══ */
+.sem{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem;}
+.sem-c{border-radius:8px;padding:2rem;text-align:center;border:1px solid var(--border2);}
+.s-g{background:rgba(57,255,20,.06);border-color:rgba(57,255,20,.25);}
+.s-a{background:rgba(255,230,0,.06);border-color:rgba(255,230,0,.25);}
+.s-r{background:rgba(255,45,120,.06);border-color:rgba(255,45,120,.25);}
+.sem-dot{width:52px;height:52px;border-radius:50%;margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;font-size:1.5rem;}
+.dg{background:rgba(57,255,20,.2);box-shadow:0 0 15px rgba(57,255,20,.2);}
+.da{background:rgba(255,230,0,.2);box-shadow:0 0 15px rgba(255,230,0,.2);}
+.dr{background:rgba(255,45,120,.2);box-shadow:0 0 15px rgba(255,45,120,.2);}
+.sem-t{font-family:var(--font-game);font-weight:700;font-size:.9rem;margin-bottom:.5rem;letter-spacing:1px;}
+.sem-d{font-size:.82rem;color:var(--muted);line-height:1.6;}
+
+/* ═══ QUIZ ═══ */
+.qbox{
+  background:var(--glass);border:1px solid var(--border);
+  border-radius:10px;padding:2.5rem;max-width:720px;
+}
+.q-header{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;}
+.q-dots{display:flex;gap:.4rem;}
+.qdot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.08);}
+.qdot.done{background:var(--neon-cyan);box-shadow:0 0 6px var(--neon-cyan);}
+.qdot.cur{background:var(--neon-yellow);box-shadow:0 0 6px var(--neon-yellow);}
+.q-count{font-family:var(--font-game);font-size:.7rem;color:var(--muted);letter-spacing:2px;margin-left:auto;}
+.q-q{font-family:var(--font-head);font-weight:700;font-size:1.1rem;margin-bottom:1.4rem;line-height:1.5;letter-spacing:.3px;}
+.q-opts{display:grid;gap:.7rem;}
+.q-opt{
+  background:rgba(255,255,255,.03);border:1px solid var(--border2);
+  border-radius:6px;padding:.9rem 1.2rem;cursor:pointer;
+  font-size:.88rem;text-align:left;color:var(--text);
+  transition:all .2s;font-family:var(--font-body);
+  position:relative;overflow:hidden;
+}
+.q-opt::before{content:'▷';margin-right:.6rem;color:var(--muted);font-size:.7rem;transition:.2s;}
+.q-opt:hover{background:rgba(0,255,247,.06);border-color:rgba(0,255,247,.3);}
+.q-opt:hover::before{color:var(--neon-cyan);}
+.q-opt.ok{background:rgba(57,255,20,.08);border-color:rgba(57,255,20,.4);color:var(--neon-green);}
+.q-opt.no{background:rgba(255,45,120,.08);border-color:rgba(255,45,120,.4);color:var(--neon-pink);}
+.q-fb{
+  margin-top:1.2rem;padding:1rem 1.2rem;border-radius:6px;
+  font-size:.87rem;display:none;line-height:1.65;
+}
+.q-fb.show{display:block;}
+.q-fb.ok{background:rgba(57,255,20,.07);border:1px solid rgba(57,255,20,.25);color:var(--neon-green);}
+.q-fb.no{background:rgba(255,45,120,.07);border:1px solid rgba(255,45,120,.25);color:var(--neon-pink);}
+.q-nav{display:flex;align-items:center;gap:1rem;margin-top:1.5rem;flex-wrap:wrap;}
+.q-sc{font-family:var(--font-game);font-weight:700;color:var(--neon-yellow);font-size:.95rem;letter-spacing:1px;}
+
+/* ═══ COMM GAME ═══ */
+.cgbox{background:var(--glass);border:1px solid var(--border);border-radius:10px;padding:2.5rem;max-width:720px;}
+.cg-pts{font-family:var(--font-game);font-weight:700;color:var(--neon-yellow);font-size:1.1rem;margin-bottom:1rem;text-shadow:0 0 10px rgba(255,230,0,.3);}
+.cg-sc{font-family:var(--font-head);font-weight:700;font-size:1rem;margin-bottom:1.4rem;line-height:1.6;}
+.cg-opts{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;}
+.cg-o{
+  background:rgba(255,255,255,.03);border:1px solid var(--border2);
+  border-radius:6px;padding:1rem;cursor:pointer;font-size:.84rem;
+  color:var(--text);transition:all .2s;text-align:center;
+  font-family:var(--font-body);
+}
+.cg-o:hover{background:rgba(255,230,0,.08);border-color:rgba(255,230,0,.35);}
+.cg-o.ok{background:rgba(57,255,20,.08);border-color:rgba(57,255,20,.4);color:var(--neon-green);}
+.cg-o.no{background:rgba(255,45,120,.08);border-color:rgba(255,45,120,.4);color:var(--neon-pink);}
+
+/* ═══ LEADER TEST ═══ */
+.ltbox{background:var(--glass);border:1px solid var(--border);border-radius:10px;padding:2.5rem;max-width:720px;}
+.lt-q{font-family:var(--font-head);font-weight:700;font-size:1.1rem;margin-bottom:1.4rem;line-height:1.5;}
+.lt-opts{display:grid;gap:.7rem;}
+.lt-o{
+  background:rgba(255,255,255,.03);border:1px solid var(--border2);
+  border-radius:6px;padding:.9rem 1.2rem;cursor:pointer;
+  font-size:.88rem;color:var(--text);transition:all .2s;
+  text-align:left;font-family:var(--font-body);
+}
+.lt-o::before{content:'◈ ';color:var(--muted);font-size:.7rem;}
+.lt-o:hover{background:rgba(191,0,255,.08);border-color:rgba(191,0,255,.35);}
+.lt-o.sel{background:rgba(191,0,255,.15);border-color:var(--neon-purple);}
+.lt-res{text-align:center;padding:1rem 0;}
+.lt-em{font-size:4rem;display:block;margin-bottom:1rem;}
+.lt-t{font-family:var(--font-game);font-weight:700;font-size:1.4rem;margin-bottom:.8rem;letter-spacing:2px;text-transform:uppercase;}
+.lt-d{color:var(--muted);line-height:1.8;font-size:.92rem;}
+
+/* ═══ CHECKLIST ═══ */
+.chklist{display:grid;gap:.7rem;}
+.chi{
+  display:flex;align-items:flex-start;gap:1rem;
+  background:var(--glass);border:1px solid var(--border2);
+  border-radius:6px;padding:1rem 1.2rem;cursor:pointer;transition:all .2s;
+}
+.chi:hover{border-color:rgba(0,255,247,.25);}
+.chi.chkd{border-color:rgba(57,255,20,.3);background:rgba(57,255,20,.04);}
+.ch-box{
+  width:22px;height:22px;border:1.5px solid var(--border);
+  border-radius:4px;flex-shrink:0;display:flex;align-items:center;
+  justify-content:center;font-size:.8rem;transition:.2s;margin-top:.05rem;
+  font-family:var(--font-game);
+}
+.chi.chkd .ch-box{background:rgba(57,255,20,.2);border-color:var(--neon-green);color:var(--neon-green);}
+.ch-t{font-size:.87rem;color:var(--muted);line-height:1.6;}
+.chi.chkd .ch-t{color:var(--text);}
+
+/* ═══ PROGRESS BAR ═══ */
+.prog-bar{
+  position:fixed;bottom:0;left:0;right:0;z-index:999;
+  background:rgba(3,7,18,.97);
+  border-top:1px solid var(--border);
+}
+.prog-bar::before{
+  content:'';position:absolute;top:-1px;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--neon-cyan),var(--neon-purple),transparent);
+}
+.prog-in{
+  max-width:1300px;margin:0 auto;
+  display:flex;align-items:center;gap:1rem;
+  padding:.55rem 2rem;
+}
+.prog-lbl{
+  font-family:var(--font-game);font-size:.68rem;
+  color:var(--muted);white-space:nowrap;letter-spacing:1.5px;text-transform:uppercase;
+}
+.prog-track{flex:1;height:3px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden;}
+.prog-fill{
+  height:100%;
+  background:linear-gradient(90deg,var(--neon-cyan),var(--neon-purple),var(--neon-pink));
+  border-radius:2px;transition:width 1.2s cubic-bezier(.4,0,.2,1);width:0%;
+  box-shadow:0 0 6px var(--neon-cyan);
+}
+.badges{display:flex;gap:.3rem;}
+.bdg{font-size:.9rem;opacity:.15;transition:.4s;cursor:default;filter:grayscale(1);}
+.bdg.on{opacity:1;filter:none;animation:pop .5s cubic-bezier(.4,0,.2,1);}
+@keyframes pop{0%{transform:scale(.3);}60%{transform:scale(1.4);}100%{transform:scale(1);}}
+
+/* ═══ BUTTONS ═══ */
+.gbtn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:linear-gradient(135deg,var(--neon-cyan),var(--neon-purple));
+  color:#000;font-family:var(--font-game);font-weight:700;
+  font-size:.82rem;letter-spacing:2px;text-transform:uppercase;
+  padding:.7rem 1.5rem;border-radius:4px;border:none;cursor:pointer;
+  transition:all .25s;
+}
+.gbtn:hover{transform:translateY(-2px);box-shadow:0 0 20px rgba(0,255,247,.25);}
+.gbtn.outline{background:transparent;border:1.5px solid var(--neon-cyan);color:var(--neon-cyan);}
+.gbtn.outline:hover{background:rgba(0,255,247,.06);}
+.gbtn.pink{background:linear-gradient(135deg,var(--neon-pink),var(--neon-purple));}
+.gbtn.yellow{background:linear-gradient(135deg,var(--neon-yellow),var(--neon-orange));color:#000;}
+
+/* ═══ TAGS ═══ */
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.2rem;}
+.tag{
+  font-family:var(--font-game);font-size:.65rem;font-weight:700;
+  letter-spacing:1.5px;text-transform:uppercase;
+  padding:.22rem .75rem;border-radius:3px;
+  border:1px solid;
+}
+.tc{background:rgba(0,255,247,.06);color:var(--neon-cyan);border-color:rgba(0,255,247,.2);}
+.ty{background:rgba(255,230,0,.06);color:var(--neon-yellow);border-color:rgba(255,230,0,.2);}
+.tp{background:rgba(255,45,120,.06);color:var(--neon-pink);border-color:rgba(255,45,120,.2);}
+.tv{background:rgba(191,0,255,.08);color:#d580ff;border-color:rgba(191,0,255,.2);}
+.tg{background:rgba(57,255,20,.06);color:var(--neon-green);border-color:rgba(57,255,20,.2);}
+
+/* ═══ DIVIDER ═══ */
+.gdiv{border:none;height:1px;background:linear-gradient(90deg,transparent,rgba(0,255,247,.15),transparent);margin:2.5rem 0;}
+
+/* ═══ REVEAL ANIMATION ═══ */
+.rev{opacity:0;transform:translateY(32px);transition:opacity .8s cubic-bezier(.4,0,.2,1),transform .8s cubic-bezier(.4,0,.2,1);}
+.rev.vis{opacity:1;transform:none;}
+.rev-l{opacity:0;transform:translateX(-40px);transition:opacity .8s ease,transform .8s ease;}
+.rev-l.vis{opacity:1;transform:none;}
+.rev-r{opacity:0;transform:translateX(40px);transition:opacity .8s ease,transform .8s ease;}
+.rev-r.vis{opacity:1;transform:none;}
+
+/* ═══ FOOTER ═══ */
+footer{
+  background:var(--bg1);border-top:1px solid var(--border2);
+  padding:3rem 2rem 6rem;text-align:center;
+}
+.foot-logo{
+  font-family:var(--font-game);font-weight:800;font-size:1.5rem;
+  background:linear-gradient(135deg,var(--neon-cyan),var(--neon-purple));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:.7rem;letter-spacing:3px;text-transform:uppercase;
+}
+.foot-sub{font-size:.83rem;color:var(--muted);line-height:1.9;}
+.foot-glow{color:var(--neon-cyan);font-weight:600;text-shadow:0 0 8px rgba(0,255,247,.4);}
+
+/* ═══ PROSE ═══ */
+.prose{color:var(--muted);font-size:.93rem;line-height:1.85;margin-bottom:1.2rem;}
+.prose strong{color:var(--text);}
+.prose em{color:var(--neon-cyan);font-style:normal;}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:768px){
+  body{cursor:auto;}
+  .cursor,.cursor-ring{display:none;}
+  .nav-links{
+    display:none;position:absolute;top:62px;left:0;right:0;
+    background:rgba(3,7,18,.98);border-bottom:1px solid var(--border);
+    padding:1rem;flex-direction:column;
+  }
+  .nav-links.open{display:flex;}
+  .hbg{display:flex;}
+  .cg-opts{grid-template-columns:1fr;}
+  .org-node{min-width:85px;font-size:.72rem;}
+  .mod-bg-num{display:none;}
+  .hero-h1{font-size:clamp(2.5rem,10vw,4rem);}
+  .img-banner{height:180px;}
+  .img-banner-text{max-width:100%;}
+  .ibt-title{font-size:1.1rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <div class="nav-in">
+    <div class="nav-logo">GE<span class="xp"> XP</span></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#proceso">Proceso</a></li>
+      <li><a href="#organizacion">Organización</a></li>
+      <li><a href="#organigramas">Organigramas</a></li>
+      <li><a href="#comunicacion">Comunicación</a></li>
+      <li><a href="#direccion">Liderazgo</a></li>
+      <li><a href="#control">Control</a></li>
+      <li><a href="#humano">Humano</a></li>
+      <li><a href="#glosario" style="color:rgba(0,255,247,.7);">📖 Glosario</a></li>
+    </ul>
+    <div class="nav-right">
+      <span class="nav-xp" id="navXP">⚡ 0 XP</span>
+      <div class="hbg" onclick="document.getElementById('navLinks').classList.toggle('open')">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════
+     HERO
+══════════════════════════ -->
+<div class="hero">
+  <div class="hero-img"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-c">
+    <div class="hero-level">
+      <span class="level-dot"></span>
+      Bachiller en Comercio · MEDUCA Panamá · Gestión Empresarial
+    </div>
+    <h1 class="hero-h1">
+      <span class="h1-line1">Domina la</span>
+      <span class="h1-line2">Gestión</span>
+      <span class="h1-line1">Empresarial</span>
+    </h1>
+    <p class="hero-sub">7 módulos épicos, juegos interactivos y ejemplos reales panameños. Sube de nivel y conviértete en el líder que el mundo necesita. 🇵🇦</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('nivel-select').scrollIntoView({behavior:'smooth'})">
+        ▶ Explorar Módulos
+      </button>
+      <button class="btn-outline" onclick="document.getElementById('proceso').scrollIntoView({behavior:'smooth'})">
+        ◈ Comenzar Ahora
+      </button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><div class="stat-num">7</div><div class="stat-label">Módulos</div></div>
+      <div class="stat-item"><div class="stat-num">5</div><div class="stat-label">Mini-Juegos</div></div>
+      <div class="stat-item"><div class="stat-num">30+</div><div class="stat-label">Conceptos</div></div>
+      <div class="stat-item"><div class="stat-num">🇵🇦</div><div class="stat-label">Panamá</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ LEVEL SELECT ══ -->
+<div class="level-select" id="nivel-select">
+  <div class="inner">
+    <div class="ls-title">— Selecciona tu nivel —</div>
+    <div class="ls-sub">Completa cada módulo para desbloquear insignias y ganar XP</div>
+    <div class="levels-grid">
+      <a href="#proceso" class="level-card">
+        <div class="lc-num">01</div>
+        <span class="lc-ico">📋</span>
+        <div class="lc-name">Proceso Administrativo</div>
+        <div class="lc-bar"><div class="lc-fill" data-w="0"></div></div>
+      </a>
+      <a href="#organizacion" class="level-card">
+        <div class="lc-num">02</div>
+        <span class="lc-ico">🏗️</span>
+        <div class="lc-name">Organización</div>
+        <div class="lc-bar"><div class="lc-fill" data-w="0"></div></div>
+      </a>
+      <a href="#organigramas" class="level-card">
+        <div class="lc-num">03</div>
+        <span class="lc-ico">📊</span>
+        <div class="lc-name">Organigramas</div>
+        <div class="lc-bar"><div class="lc-fill" data-w="0"></div></div>
+      </a>
+      <a href="#comunicacion" class="level-card">
+        <div class="lc-num">04</div>
+        <span class="lc-ico">💬</span>
+        <div class="lc-name">Comunicación</div>
+        <div class="lc-bar"><div class="lc-fill" data-w="0"></div></div>
+      </a>
+      <a href="#direccion" class="level-card">
+        <div class="lc-num">05</div>
+        <span class="lc-ico">🎯</span>
+        <div class="lc-name">Dirección & Liderazgo</div>
+        <div class="lc-bar"><div class="lc-fill" data-w="0"></div></div>
+      </a>
+      <a href="#control" class="level-card">
+        <div class="lc-num">06</div>
+        <span class="lc-ico">🔍</span>
+        <div class="lc-name">Control</div>
+        <div class="lc-bar"><div class="lc-fill" data-w="0"></div></div>
+      </a>
+      <a href="#humano" class="level-card">
+        <div class="lc-num">07</div>
+        <span class="lc-ico">❤️</span>
+        <div class="lc-name">Enfoque Humano</div>
+        <div class="lc-bar"><div class="lc-fill" data-w="0"></div></div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MÓDULO 1 — PROCESO ADMINISTRATIVO
+══════════════════════════════════════════ -->
+<div class="mod-section" id="proceso" data-mod="1">
+  <div class="mod-bg-num">01</div>
+  <div class="mod-inner">
+    <div class="mod-header rev">
+      <div class="mod-badge"><div class="mod-badge-lv">LVL</div><div class="mod-badge-n">01</div></div>
+      <div class="mod-header-text">
+        <div class="mod-tag">Módulo 1 — Fundamentos</div>
+        <h2 class="mod-h2">El Proceso <span class="glow-c">Administrativo</span></h2>
+        <p class="mod-desc">El conjunto de etapas que toda organización debe seguir para alcanzar sus objetivos de manera eficiente. La base de toda la gestión empresarial moderna.</p>
+      </div>
+    </div>
+
+    <div class="img-banner rev">
+      <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1200&q=80&fit=crop" alt="Equipo empresarial trabajando">
+      <div class="img-banner-overlay">
+        <div class="img-banner-text">
+          <div class="ibt-label">▶ Concepto clave</div>
+          <div class="ibt-title">Plan → Organiza → Dirige → Controla</div>
+          <div class="ibt-desc">El ciclo que nunca para en una empresa exitosa</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout co-c rev">
+      <p>💡 <strong>¿Por qué es importante?</strong> Sin proceso administrativo, las empresas actúan al azar, desperdician recursos y no logran sus metas. Es como el motor que hace funcionar toda la organización.</p>
+    </div>
+
+    <h3 style="font-family:var(--font-game);font-weight:700;font-size:1.2rem;margin-bottom:1.2rem;letter-spacing:1px;text-transform:uppercase;color:var(--neon-cyan);">🃏 Las 4 Etapas — Toca las tarjetas</h3>
+    <div class="flip-grid rev">
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-in">
+          <div class="flip-f"><span class="flip-fi">🗺️</span><h3>Planeación</h3><p class="flip-hint">[ TOCAR ]</p></div>
+          <div class="flip-b"><p>Definir <strong>objetivos</strong> y trazar el camino. ¿Qué queremos lograr? ¿Cómo? ¿Cuándo? Incluye misión, visión, metas, estrategias y presupuesto.</p></div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-in">
+          <div class="flip-f"><span class="flip-fi">🏗️</span><h3>Organización</h3><p class="flip-hint">[ TOCAR ]</p></div>
+          <div class="flip-b"><p>Distribuir tareas, recursos y responsabilidades. Definir quién hace qué, cómo fluye la autoridad y cómo se comunican las áreas.</p></div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-in">
+          <div class="flip-f"><span class="flip-fi">🎯</span><h3>Dirección</h3><p class="flip-hint">[ TOCAR ]</p></div>
+          <div class="flip-b"><p>Guiar, motivar y liderar al equipo. Comunicación, toma de decisiones y supervisión para que todos avancen hacia el objetivo.</p></div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-in">
+          <div class="flip-f"><span class="flip-fi">🔍</span><h3>Control</h3><p class="flip-hint">[ TOCAR ]</p></div>
+          <div class="flip-b"><p>Verificar que los resultados coincidan con lo planificado. Medir, comparar y aplicar correcciones cuando haya desviaciones.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gdiv"></div>
+
+    <div class="g2 rev" style="margin-bottom:1.5rem;">
+      <div class="gcard gc-c">
+        <div class="gc-icon">🗺️</div>
+        <div class="gc-title">Planeación — La brújula</div>
+        <div class="gc-body">La primera y más importante etapa. Pensar antes de actuar. Los administradores analizan la situación actual, establecen objetivos y diseñan estrategias.<br><br>
+        <strong>Tipos:</strong> Estratégica (3-5 años), táctica (1 año) y operativa (diaria/semanal).<br><br>
+        <strong>Elementos clave:</strong> Misión, visión, objetivos SMART, políticas, procedimientos y presupuestos.</div>
+      </div>
+      <div class="gcard gc-y">
+        <div class="gc-icon">🏗️</div>
+        <div class="gc-title">Organización — La estructura</div>
+        <div class="gc-body">Crear el esqueleto de la empresa. Definir quién tiene autoridad sobre quién, crear departamentos, asignar funciones y establecer canales de comunicación formal.<br><br>
+        <strong>Resultado visible:</strong> Organigrama, manuales de funciones y procedimientos internos.<br><br>
+        <strong>Pregunta clave:</strong> ¿Cómo estructurarnos para lograr nuestros objetivos?</div>
+      </div>
+      <div class="gcard gc-p">
+        <div class="gc-icon">🎯</div>
+        <div class="gc-title">Dirección — El motor humano</div>
+        <div class="gc-body">Poner en marcha todo lo planificado. El líder influye en las personas para que realicen su trabajo con entusiasmo y compromiso.<br><br>
+        <strong>Componentes:</strong> Liderazgo, motivación, comunicación, toma de decisiones y supervisión.<br><br>
+        <strong>Habilidad esencial:</strong> Inteligencia emocional para entender y guiar a las personas.</div>
+      </div>
+      <div class="gcard gc-g">
+        <div class="gc-icon">🔍</div>
+        <div class="gc-title">Control — El termómetro</div>
+        <div class="gc-body">Medir si todo va según el plan. No es para castigar, sino para mejorar. Proceso continuo que permite aprender y ajustar el rumbo.<br><br>
+        <strong>Fases:</strong> Establecer estándares → medir → comparar → corregir.<br><br>
+        <strong>Herramientas:</strong> KPIs, auditorías, reportes financieros, encuestas de satisfacción.</div>
+      </div>
+    </div>
+
+    <div class="callout co-y rev">
+      <p>🇵🇦 <strong>Ejemplo Real — Copa Airlines:</strong> Planea rutas y presupuestos anuales, distribuye más de 9,000 empleados por roles específicos, el equipo directivo motiva y guía, y mide diariamente puntualidad y satisfacción del cliente. ¡Así mantienen +88% de puntualidad!</p>
+    </div>
+
+    <div class="tags"><span class="tag tc">MEDUCA Competencia 1</span><span class="tag ty">Gestión de Recursos</span><span class="tag tv">Pensamiento Sistémico</span></div><br>
+    <button class="gbtn" onclick="completeMod(1)">⚡ Completar Módulo +150 XP</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MÓDULO 2 — ORGANIZACIÓN
+══════════════════════════════════════════ -->
+<div class="mod-section" id="organizacion" data-mod="2">
+  <div class="mod-bg-num">02</div>
+  <div class="mod-inner">
+    <div class="mod-header rev">
+      <div class="mod-badge"><div class="mod-badge-lv">LVL</div><div class="mod-badge-n">02</div></div>
+      <div class="mod-header-text">
+        <div class="mod-tag">Módulo 2 — Estructura</div>
+        <h2 class="mod-h2">La <span class="glow-y">Organización</span></h2>
+        <p class="mod-desc">Necesidades y principios que guían cómo debe estructurarse una empresa para funcionar correctamente y alcanzar sus objetivos.</p>
+      </div>
+    </div>
+
+    <div class="img-banner rev">
+      <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&q=80&fit=crop" alt="Equipo trabajando en oficina moderna">
+      <div class="img-banner-overlay">
+        <div class="img-banner-text">
+          <div class="ibt-label">▶ Principio clave</div>
+          <div class="ibt-title">Orden, Roles y Eficiencia</div>
+          <div class="ibt-desc">Cuando todos saben qué hacer, la empresa vuela</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout co-c rev">
+      <p>💡 <strong>¿Por qué organizarse?</strong> Imagina una cocina donde nadie sabe quién cocina, quién sirve o quién limpia. El resultado sería el caos total. En una empresa ocurre lo mismo: la organización elimina el caos y permite que cientos de personas trabajen coordinadas hacia un mismo fin.</p>
+    </div>
+
+    <h3 style="font-family:var(--font-game);font-weight:700;font-size:1.1rem;margin-bottom:1rem;letter-spacing:1px;text-transform:uppercase;color:var(--neon-yellow);">⚙️ Los 8 Principios Fundamentales</h3>
+    <div class="g2 rev">
+      <div class="gcard gc-c"><div class="gc-icon">👑</div><div class="gc-title">1. Unidad de Mando</div><div class="gc-body">Cada empleado debe recibir órdenes de <em>un solo superior</em>. Tener dos jefes con instrucciones contradictorias genera confusión y conflictos. El vendedor reporta solo al Gerente de Ventas, no también al General directamente.</div></div>
+      <div class="gcard gc-y"><div class="gc-icon">📐</div><div class="gc-title">2. Jerarquía</div><div class="gc-body">Línea clara de autoridad desde la cima hasta los niveles operativos. Cada nivel respeta y se comunica a través de su posición. <strong>Niveles típicos:</strong> Directivo → Gerencial → Supervisión → Operativo.</div></div>
+      <div class="gcard gc-p"><div class="gc-icon">✂️</div><div class="gc-title">3. División del Trabajo</div><div class="gc-body">Cada persona se especializa en una función. Adam Smith demostró con la fabricación de alfileres: un trabajador solo hacía 20/día; con división del trabajo, ¡4,800 por persona!</div></div>
+      <div class="gcard gc-g"><div class="gc-icon">🤝</div><div class="gc-title">4. Delegación</div><div class="gc-body">El superior asigna autoridad y responsabilidad a subordinados para tomar decisiones. Delegar no es perder control; es multiplicar la capacidad de gestión de toda la organización.</div></div>
+      <div class="gcard gc-c"><div class="gc-icon">🔗</div><div class="gc-title">5. Coordinación</div><div class="gc-body">Todas las áreas trabajan de forma integrada y complementaria. Evita que producción avance rápido mientras compras se queda atrás, haciendo fracasar el proyecto completo.</div></div>
+      <div class="gcard gc-y"><div class="gc-icon">🌐</div><div class="gc-title">6. Amplitud de Control</div><div class="gc-body">¿Cuántos subordinados puede supervisar eficientemente un gerente? El número ideal varía según la complejidad del trabajo, generalmente entre 5 y 15 personas por supervisor.</div></div>
+      <div class="gcard gc-p"><div class="gc-icon">🎯</div><div class="gc-title">7. Unidad de Objetivo</div><div class="gc-body">Toda la estructura debe estar orientada a los objetivos de la empresa. Cada departamento, cargo y tarea debe contribuir directa o indirectamente a la misión empresarial.</div></div>
+      <div class="gcard gc-g"><div class="gc-icon">🔄</div><div class="gc-title">8. Flexibilidad</div><div class="gc-body">La organización debe adaptarse a cambios: nuevas tecnologías, mercados, crisis o crecimiento. Las empresas más exitosas de hoy son las más ágiles y adaptables.</div></div>
+    </div>
+
+    <div class="callout co-y rev" style="margin-top:2rem;">
+      <p>🇵🇦 <strong>Ejemplo — Cable & Wireless Panamá:</strong> Aplica división del trabajo con departamentos especializados (redes, servicio al cliente, TI, finanzas). Cada gerente tiene autoridad delegada para su área (delegación), pero todos coordinan planes con la Gerencia General (coordinación), asegurando que todos trabajen hacia el mismo objetivo corporativo.</p>
+    </div>
+
+    <div class="gdiv"></div>
+    <h3 style="font-family:var(--font-game);font-weight:700;font-size:1.1rem;margin-bottom:1rem;letter-spacing:1px;text-transform:uppercase;color:var(--neon-cyan);">🎮 Quiz: ¿Dominaste los Principios?</h3>
+    <div class="qbox" id="quiz1">
+      <div class="q-header"><div class="q-dots" id="q1Dots"></div><span class="q-count" id="q1Cnt"></span></div>
+      <div class="q-q" id="q1Text"></div>
+      <div class="q-opts" id="q1Opts"></div>
+      <div class="q-fb" id="q1Fb"></div>
+      <div class="q-nav"><button class="gbtn" id="q1Next" onclick="nxtQ1()" style="display:none">Siguiente ▶</button><span class="q-sc" id="q1Sc"></span></div>
+    </div>
+
+    <div class="tags" style="margin-top:2rem;"><span class="tag tc">Competencia Organizacional</span><span class="tag ty">Estructura Empresarial</span><span class="tag tv">Autoridad</span></div><br>
+    <button class="gbtn yellow" onclick="completeMod(2)">⚡ Completar Módulo +150 XP</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MÓDULO 3 — ORGANIGRAMAS
+══════════════════════════════════════════ -->
+<div class="mod-section" id="organigramas" data-mod="3">
+  <div class="mod-bg-num">03</div>
+  <div class="mod-inner">
+    <div class="mod-header rev">
+      <div class="mod-badge"><div class="mod-badge-lv">LVL</div><div class="mod-badge-n">03</div></div>
+      <div class="mod-header-text">
+        <div class="mod-tag">Módulo 3 — Estructura Visual</div>
+        <h2 class="mod-h2"><span class="glow-p">Organigramas</span></h2>
+        <p class="mod-desc">El mapa visual de la empresa. Cómo se construye, para qué sirve y por qué es fundamental en toda organización.</p>
+      </div>
+    </div>
+
+    <div class="img-banner rev">
+      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1200&q=80&fit=crop" alt="Organización empresarial y liderazgo">
+      <div class="img-banner-overlay">
+        <div class="img-banner-text">
+          <div class="ibt-label">▶ El mapa de poder</div>
+          <div class="ibt-title">Quién es quién en la empresa</div>
+          <div class="ibt-desc">Jerarquía, autoridad y comunicación en un solo vistazo</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="g3 rev" style="margin-bottom:2rem;">
+      <div class="gcard gc-c"><div class="gc-icon">👁️</div><div class="gc-title">Claridad Visual</div><div class="gc-body">Cualquier persona entiende de un vistazo cómo funciona la empresa, quiénes son los jefes y cómo se divide el trabajo.</div></div>
+      <div class="gcard gc-y"><div class="gc-icon">📋</div><div class="gc-title">Define Responsabilidades</div><div class="gc-body">Cada caja representa un cargo con funciones específicas. Elimina la confusión sobre quién es responsable de qué.</div></div>
+      <div class="gcard gc-p"><div class="gc-icon">🆕</div><div class="gc-title">Inducción de Personal</div><div class="gc-body">Cuando llega un empleado nuevo, el organigrama le ayuda a entender dónde está ubicado y con quién debe relacionarse.</div></div>
+      <div class="gcard gc-g"><div class="gc-icon">🔍</div><div class="gc-title">Detecta Problemas</div><div class="gc-body">Identifica burocracia excesiva, duplicidad de funciones o áreas sin supervisión adecuada.</div></div>
+      <div class="gcard gc-c"><div class="gc-icon">📈</div><div class="gc-title">Planifica el Crecimiento</div><div class="gc-body">Cuando la empresa quiere expandirse, el organigrama sirve como base para diseñar la nueva estructura.</div></div>
+      <div class="gcard gc-y"><div class="gc-icon">💬</div><div class="gc-title">Mejora Comunicación</div><div class="gc-body">Define los canales formales: a quién reportar, con quién coordinar y a quién supervisar.</div></div>
+    </div>
+
+    <h3 style="font-family:var(--font-game);font-weight:700;font-size:1.1rem;margin-bottom:1rem;letter-spacing:1px;text-transform:uppercase;color:var(--neon-purple);">🏢 EmprendePanamá S.A. — Organigrama en vivo</h3>
+    <div class="org-wrap rev">
+      <div class="org-lv"><div class="org-node top"><div class="onn">👔 Gerente General</div><div class="ons">Dirección Ejecutiva</div></div></div>
+      <div class="org-line"><svg width="2" height="24"><line x1="1" y1="0" x2="1" y2="24" stroke="rgba(0,255,247,.25)" stroke-width="1.5" stroke-dasharray="4,3"/></svg></div>
+      <div class="org-lv">
+        <div class="org-node mid"><div class="onn">📈 Ger. Ventas</div><div class="ons">Comercial</div></div>
+        <div class="org-node mid"><div class="onn">💼 Ger. Financiero</div><div class="ons">Finanzas</div></div>
+        <div class="org-node mid"><div class="onn">🤝 Ger. RRHH</div><div class="ons">Recursos Humanos</div></div>
+        <div class="org-node mid"><div class="onn">🖥️ Ger. TI</div><div class="ons">Tecnología</div></div>
+        <div class="org-node mid"><div class="onn">📦 Ger. Operaciones</div><div class="ons">Logística</div></div>
+      </div>
+      <div class="org-line"><svg width="2" height="24"><line x1="1" y1="0" x2="1" y2="24" stroke="rgba(0,255,247,.15)" stroke-width="1.5" stroke-dasharray="4,3"/></svg></div>
+      <div class="org-lv">
+        <div class="org-node low"><div class="onn">👤 Vendedor Sr.</div></div>
+        <div class="org-node low"><div class="onn">👤 Vendedor Jr.</div></div>
+        <div class="org-node low"><div class="onn">💰 Contador</div></div>
+        <div class="org-node low"><div class="onn">💰 Auditor</div></div>
+        <div class="org-node low"><div class="onn">👥 Reclutador</div></div>
+        <div class="org-node low"><div class="onn">💻 Programador</div></div>
+        <div class="org-node low"><div class="onn">🚛 Logista</div></div>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--font-game);font-weight:700;font-size:1.1rem;margin:2rem 0 1rem;letter-spacing:1px;text-transform:uppercase;color:var(--neon-cyan);">🛠️ Cómo construir tu organigrama</h3>
+    <div class="steps-grid rev">
+      <div class="step-item"><div class="step-n">01</div><div class="step-body"><h4>Identificar cargos</h4><p>Lista todos los puestos de trabajo existentes en la empresa o área.</p></div></div>
+      <div class="step-item"><div class="step-n">02</div><div class="step-body"><h4>Clasificar niveles</h4><p>Directivo (gerencias), medio (jefaturas) y operativo (empleados).</p></div></div>
+      <div class="step-item"><div class="step-n">03</div><div class="step-body"><h4>Elegir tipo</h4><p>Vertical, horizontal, circular o mixto según la cultura de la empresa.</p></div></div>
+      <div class="step-item"><div class="step-n">04</div><div class="step-body"><h4>Dibujar cajas y líneas</h4><p>Líneas sólidas = autoridad. Líneas discontinuas = asesoría.</p></div></div>
+      <div class="step-item"><div class="step-n">05</div><div class="step-body"><h4>Asignar nombres</h4><p>Incluye cargo, departamento y opcionalmente el nombre de la persona.</p></div></div>
+      <div class="step-item"><div class="step-n">06</div><div class="step-body"><h4>Revisar y validar</h4><p>Verifica que todos los cargos estén y que las líneas de autoridad sean correctas.</p></div></div>
+    </div>
+
+    <div style="margin-top:1.5rem;display:flex;gap:1rem;flex-wrap:wrap;">
+      <a href="https://www.canva.com/graphs/org-charts/" target="_blank" class="gbtn outline">🎨 Crear en Canva →</a>
+      <a href="https://app.diagrams.net/" target="_blank" class="gbtn outline">📐 Usar draw.io →</a>
+    </div>
+
+    <div class="tags" style="margin-top:2rem;"><span class="tag tc">Estructura Formal</span><span class="tag ty">Jerarquía</span><span class="tag tp">Autoridad</span></div><br>
+    <button class="gbtn pink" onclick="completeMod(3)">⚡ Completar Módulo +150 XP</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MÓDULO 4 — COMUNICACIÓN
+══════════════════════════════════════════ -->
+<div class="mod-section" id="comunicacion" data-mod="4">
+  <div class="mod-bg-num">04</div>
+  <div class="mod-inner">
+    <div class="mod-header rev">
+      <div class="mod-badge"><div class="mod-badge-lv">LVL</div><div class="mod-badge-n">04</div></div>
+      <div class="mod-header-text">
+        <div class="mod-tag">Módulo 4 — Comunicación</div>
+        <h2 class="mod-h2">La Comunicación <span class="glow-c">Empresarial</span></h2>
+        <p class="mod-desc">El tejido invisible que une a todas las personas y áreas. Sin comunicación efectiva, ninguna empresa funciona.</p>
+      </div>
+    </div>
+
+    <div class="img-banner rev">
+      <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=1200&q=80&fit=crop" alt="Comunicación en el trabajo">
+      <div class="img-banner-overlay">
+        <div class="img-banner-text">
+          <div class="ibt-label">▶ Dato clave</div>
+          <div class="ibt-title">+70% del impacto es no verbal</div>
+          <div class="ibt-desc">Gestos, postura y expresiones hablan más que las palabras</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout co-c rev">
+      <p>📡 <strong>Elementos del proceso:</strong> <strong>Emisor</strong> (quien envía) → <strong>Mensaje</strong> (contenido) → <strong>Canal</strong> (email, reunión, memo) → <strong>Receptor</strong> (quien recibe) → <strong>Retroalimentación</strong> (respuesta). Si alguno falla, la comunicación se rompe.</p>
+    </div>
+
+    <div class="gquote rev">
+      <p>"El mayor problema de la comunicación es la ilusión de que se ha producido."</p>
+      <cite>— George Bernard Shaw</cite>
+    </div>
+
+    <div class="comm-stack rev">
+      <div class="cc">
+        <div class="cc-icon">⬆️⬇️</div>
+        <div class="cc-body">
+          <h3>Comunicación Vertical</h3>
+          <p>Entre personas de <em>diferentes niveles jerárquicos</em>. El tipo más formal y estructurado. Dos direcciones:</p>
+          <div class="cc-sub">
+            <strong>🔽 Descendente:</strong> Del jefe al empleado. Órdenes, instrucciones, políticas, comunicados oficiales. Ejemplo: el Gerente General envía un memo anunciando cambio de horarios.<br><br>
+            <strong>🔼 Ascendente:</strong> Del empleado al jefe. Reportes, sugerencias, quejas, retroalimentación. Ejemplo: el supervisor envía informe semanal de producción al Gerente de Operaciones.
+          </div>
+          <span class="badge bc">Canal Formal</span><span class="badge bc">Jerárquica</span>
+        </div>
+      </div>
+      <div class="cc lat">
+        <div class="cc-icon">↔️</div>
+        <div class="cc-body">
+          <h3>Comunicación Lateral / Horizontal</h3>
+          <p>Entre personas del <em>mismo nivel jerárquico</em>. Facilita la coordinación y el trabajo en equipo entre departamentos.</p>
+          <div class="cc-sub">
+            <strong>Ejemplo 1:</strong> El Gerente de Ventas y el de Marketing se reúnen para planificar la campaña de diciembre.<br><br>
+            <strong>Ejemplo 2:</strong> Vendedores del turno mañana informan a los del turno tarde sobre los clientes del día.<br><br>
+            <strong>Importancia:</strong> Sin ella, los departamentos trabajarían como silos aislados sin compartir información valiosa.
+          </div>
+          <span class="badge by">Entre Pares</span><span class="badge by">Coordinación</span>
+        </div>
+      </div>
+      <div class="cc inf">
+        <div class="cc-icon">🗣️</div>
+        <div class="cc-body">
+          <h3>Comunicación Informal — La "Radio Bemba"</h3>
+          <p>Surge <em>espontáneamente</em> sin seguir canales oficiales. Conocida como "radio bemba", "radio pasillo" o "chismes de oficina".</p>
+          <div class="cc-sub">
+            <strong>✅ Ventajas:</strong> Rápida, mejora relaciones humanas, sirve como válvula de escape emocional.<br><br>
+            <strong>❌ Desventajas:</strong> Puede generar rumores, pánico o conflictos. Un rumor sobre despidos puede desmotivar a todo el equipo.<br><br>
+            <strong>Ejemplo:</strong> Empleados en la cafetería comentan que habrá una fusión aunque nadie oficial lo ha confirmado.
+          </div>
+          <span class="badge bp">No Oficial</span><span class="badge bp">Espontánea</span>
+        </div>
+      </div>
+      <div class="cc nv">
+        <div class="cc-icon">🤟</div>
+        <div class="cc-body">
+          <h3>Comunicación No Verbal — Señas y Gestos</h3>
+          <p>Todo lo que comunicamos <em>sin palabras</em>: gestos, expresiones, postura, contacto visual y silencio. Más del 70% del impacto de un mensaje es no verbal.</p>
+          <div class="cc-sub">
+            <strong>👀 Contacto visual:</strong> Mirar a los ojos = confianza. Evitar la mirada = inseguridad o deshonestidad.<br>
+            <strong>🙆 Postura:</strong> Erguida = confianza. Brazos cruzados = defensividad. Inclinarse = interés.<br>
+            <strong>🤝 Apretón:</strong> Firme = seguridad. Débil = falta de confianza. Excesivo = agresividad.<br>
+            <strong>✋ Señas en el trabajo:</strong> Pulgar arriba (aprobación), aplaudir (reconocimiento), señalar el reloj (tiempo agotado).<br>
+            <strong>😊 Expresiones:</strong> La sonrisa genuina abre puertas. El ceño fruncido cierra conversaciones.
+          </div>
+          <span class="badge bv">Corporal</span><span class="badge bv">Visual</span><span class="badge bv">Simbólica</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="gdiv"></div>
+    <h3 style="font-family:var(--font-game);font-weight:700;font-size:1.1rem;margin-bottom:1rem;letter-spacing:1px;text-transform:uppercase;color:var(--neon-yellow);">🎮 Juego: ¿Qué tipo de comunicación es?</h3>
+    <div class="cgbox" id="commGame">
+      <div class="cg-pts">⭐ Puntos: <span id="cgPts">0</span></div>
+      <div class="cg-sc" id="cgSc"></div>
+      <div class="cg-opts" id="cgOpts"></div>
+      <div class="q-fb" id="cgFb"></div>
+      <div style="margin-top:1.2rem;display:flex;gap:1rem;flex-wrap:wrap;align-items:center;">
+        <button class="gbtn yellow" id="cgNext" onclick="nxtCg()" style="display:none">Siguiente ▶</button>
+        <span class="q-sc" id="cgFinal" style="display:none"></span>
+      </div>
+    </div>
+
+    <div class="tags" style="margin-top:2rem;"><span class="tag tc">Comunicación Org.</span><span class="tag ty">Habilidades Blandas</span><span class="tag tv">Lenguaje No Verbal</span></div><br>
+    <button class="gbtn" onclick="completeMod(4)">⚡ Completar Módulo +150 XP</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MÓDULO 5 — DIRECCIÓN Y LIDERAZGO
+══════════════════════════════════════════ -->
+<div class="mod-section" id="direccion" data-mod="5">
+  <div class="mod-bg-num">05</div>
+  <div class="mod-inner">
+    <div class="mod-header rev">
+      <div class="mod-badge"><div class="mod-badge-lv">LVL</div><div class="mod-badge-n">05</div></div>
+      <div class="mod-header-text">
+        <div class="mod-tag">Módulo 5 — Power Level</div>
+        <h2 class="mod-h2">Dirección y <span class="glow-p">Liderazgo</span></h2>
+        <p class="mod-desc">La función administrativa más humana. Guiar, motivar y supervisar a las personas para que alcancen los objetivos con entusiasmo.</p>
+      </div>
+    </div>
+
+    <div class="img-banner rev">
+      <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&q=80&fit=crop" alt="Liderazgo empresarial juvenil">
+      <div class="img-banner-overlay">
+        <div class="img-banner-text">
+          <div class="ibt-label">▶ Habilidad boss</div>
+          <div class="ibt-title">Liderar es inspirar, no mandar</div>
+          <div class="ibt-desc">Los mejores líderes hacen que otros quieran dar más</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout co-p rev">
+      <p>🎯 <strong>Gerente vs Líder:</strong> Un <strong>gerente</strong> hace que las personas actúen por <em>obligación</em>. Un <strong>líder</strong> logra que quieran actuar por <em>convicción</em>. La empresa moderna necesita ambas habilidades: administrar con eficiencia y liderar con inspiración.</p>
+    </div>
+
+    <div class="g2 rev" style="margin-bottom:2rem;">
+      <div class="gcard gc-c"><div class="gc-icon">💡</div><div class="gc-title">Motivación — El combustible</div><div class="gc-body">La fuerza interna que impulsa a actuar. Sin motivación, los empleados dan solo el mínimo. Con ella, dan más de lo que se les pide.<br><br><strong>Herramientas:</strong> Reconocimiento público, incentivos económicos, crecimiento profesional, buen ambiente, autonomía y comunicación abierta.</div></div>
+      <div class="gcard gc-y"><div class="gc-icon">👑</div><div class="gc-title">Liderazgo — La brújula</div><div class="gc-body">Capacidad de influir positivamente en otros para que contribuyan voluntariamente al logro de los objetivos.<br><br><strong>Un buen líder:</strong> Escucha activamente, comunica con claridad, da el ejemplo, reconoce logros y toma decisiones valientes.</div></div>
+      <div class="gcard gc-p"><div class="gc-icon">🧭</div><div class="gc-title">Toma de Decisiones</div><div class="gc-body">Elegir entre varias alternativas posibles. Los directivos toman cientos de decisiones diarias.<br><br><strong>Proceso:</strong> Identificar problema → recopilar info → generar alternativas → evaluar → elegir → implementar → evaluar.</div></div>
+      <div class="gcard gc-g"><div class="gc-icon">👁️</div><div class="gc-title">Supervisión — El seguimiento</div><div class="gc-body">Acompañar y asegurarse que el trabajo avanza correctamente. No es desconfiar, es apoyar y detectar problemas antes de que sean crisis.<br><br><strong>Clave:</strong> Expectativas claras, retroalimentación oportuna y equilibrio entre autonomía y control.</div></div>
+    </div>
+
+    <h3 style="font-family:var(--font-game);font-weight:700;font-size:1.1rem;margin-bottom:1.2rem;letter-spacing:1px;text-transform:uppercase;color:var(--neon-purple);">🏆 Los 5 Tipos de Liderazgo</h3>
+    <div class="leader-grid rev">
+      <div class="lc l1"><span class="lc-em">👊</span><div class="lc-name">Autocrático</div><div class="lc-def">Centraliza el poder. Toma decisiones solo sin consultar al equipo. Comunicación principalmente descendente.</div><div class="lc-ven">✅ Decisiones rápidas, útil en crisis, instrucciones claras.</div><div class="lc-des">❌ Desmotiva, ahoga la creatividad, genera alta rotación.</div><span class="lc-per">⚔️ Entornos militares, cocinas pro</span></div>
+      <div class="lc l2"><span class="lc-em">🤝</span><div class="lc-name">Democrático</div><div class="lc-def">Consulta al equipo antes de decidir. Valora las opiniones de todos y construye consenso colectivo.</div><div class="lc-ven">✅ Alta motivación, creatividad, sentido de pertenencia.</div><div class="lc-des">❌ Decisiones más lentas, difícil en urgencias.</div><span class="lc-per">💼 Nelson Mandela, Satya Nadella</span></div>
+      <div class="lc l3"><span class="lc-em">🌊</span><div class="lc-name">Laissez-faire</div><div class="lc-def">Delega casi toda la autoridad. Da libertad total. Actúa más como facilitador que como director.</div><div class="lc-ven">✅ Máxima autonomía, ideal para expertos, fomenta innovación.</div><div class="lc-des">❌ Puede generar desorden sin equipo autosuficiente.</div><span class="lc-per">🔬 Equipos de investigación, startups</span></div>
+      <div class="lc l4"><span class="lc-em">🔥</span><div class="lc-name">Transformacional</div><div class="lc-def">Inspira con una visión poderosa de futuro. Motiva a superar límites y crear propósito compartido.</div><div class="lc-ven">✅ Altísima motivación, cambios profundos y duraderos.</div><div class="lc-des">❌ Riesgo si la visión no es realista.</div><span class="lc-per">🚀 Steve Jobs, Oprah Winfrey</span></div>
+      <div class="lc l5"><span class="lc-em">⚙️</span><div class="lc-name">Transaccional</div><div class="lc-def">Intercambios claros: cumples la meta = recibes la recompensa acordada. Expectativas y consecuencias definidas.</div><div class="lc-ven">✅ Claridad de expectativas, motivación efectiva.</div><div class="lc-des">❌ Puede limitar creatividad, solo funciona con recompensa.</div><span class="lc-per">📊 Gerentes de ventas, equipos KPI</span></div>
+    </div>
+
+    <div class="gdiv"></div>
+    <h3 style="font-family:var(--font-game);font-weight:700;font-size:1.1rem;margin-bottom:1rem;letter-spacing:1px;text-transform:uppercase;color:var(--neon-cyan);">🔮 Test: ¿Qué tipo de líder eres?</h3>
+    <div class="ltbox" id="liderTest"><div id="ltContent"></div></div>
+
+    <div class="tags" style="margin-top:2rem;"><span class="tag tv">Liderazgo</span><span class="tag ty">Motivación</span><span class="tag tg">MEDUCA Competencia 3</span></div><br>
+    <button class="gbtn pink" onclick="completeMod(5)">⚡ Completar Módulo +150 XP</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MÓDULO 6 — CONTROL (EXPANDIDO)
+══════════════════════════════════════════ -->
+<div class="mod-section" id="control" data-mod="6">
+  <div class="mod-bg-num">06</div>
+  <div class="mod-inner">
+    <div class="mod-header rev">
+      <div class="mod-badge"><div class="mod-badge-lv">LVL</div><div class="mod-badge-n">06</div></div>
+      <div class="mod-header-text">
+        <div class="mod-tag">Módulo 6 — Evaluación & Control</div>
+        <h2 class="mod-h2">El <span class="glow-y">Control</span> Empresarial</h2>
+        <p class="mod-desc">Medir, comparar y evaluar los resultados. El mecanismo de aprendizaje continuo que mantiene a la empresa en el rumbo correcto hacia sus objetivos.</p>
+      </div>
+    </div>
+
+    <div class="img-banner rev">
+      <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80&fit=crop" alt="Análisis empresarial y control">
+      <div class="img-banner-overlay">
+        <div class="img-banner-text">
+          <div class="ibt-label">▶ El radar empresarial</div>
+          <div class="ibt-title">Normas · Medición · Corrección</div>
+          <div class="ibt-desc">Los que miden sus resultados son los que mejoran</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout co-y rev">
+      <p>⚠️ <strong>Importante:</strong> Controlar no significa desconfiar. El control es una función técnica objetiva que busca mejorar procesos, detectar problemas a tiempo y asegurar que la empresa avanza hacia sus metas. Un buen sistema de control es <em>preventivo</em>, no punitivo.</p>
+    </div>
+
+    <!-- RELACION CON PROCESO ADMINISTRATIVO -->
+    <div class="gdiv"></div>
+    <h3 style="font-family:var(--font-game);font-weight:700;font-size:1.15rem;margin-bottom:1rem;letter-spacing:1px;text-transform:uppercase;color:var(--neon-cyan);">🔗 El Control y su Relación con el Proceso Administrativo</h3>
+    <div class="callout co-c rev">
+      <p>🔄 <strong>El control cierra el ciclo administrativo:</strong> La planeación establece los objetivos y estándares → la organización distribuye los recursos → la dirección pone todo en marcha → el <strong>control</strong> verifica que se logró lo planeado y retroalimenta a la planeación para el siguiente ciclo. Sin control, el proceso administrativo quedaría incompleto e ineficaz.</p>
+    </div>
+    <div class="g3 rev" style="margin-bottom:2rem;">
+      <div class="gcard gc-c"><div class="gc-icon">🗺️</div><div class="gc-title">Planeación → Control</div><div class="gc-body">La planeación fija las metas y estándares que el control usará para evaluar el desempeño. Sin metas claras, no hay nada que controlar. El control sin planeación es imposible.</div></div>
+      <div class="gcard gc-y"><div class="gc-icon">🏗️</div><div class="gc-title">Organización → Control</div><div class="gc-body">La organización define responsabilidades y asigna recursos. El control evalúa si cada área y persona cumplió con sus funciones asignadas correctamente y a tiempo.</div></div>
+      <div class="gcard gc-p"><div class="gc-icon">🎯</div><div class="gc-title">Dirección → Control</div><div class="gc-body">La dirección ejecuta los planes con el equipo humano. El control mide si esa ejecución produjo los resultados esperados y retroalimenta al líder para ajustar su gestión.</div></div>
+    </div>
+
+    <!-- PASOS DEL PROCESO DE CONTROL -->
+    <div class="gdiv"></div>
+    <h3 style="font-family:var(--font-game);font-weight:700;font-size:1.15rem;margin-bottom:1rem;letter-spacing:1px;text-transform:uppercase;color:var(--neon-yellow);">⚙️ Pasos del Proceso de Control</h3>
+
+    <!-- PASO 1: ESTABLECER NORMAS -->
+    <div class="gcard gc-c rev" style="margin-bottom:1.2rem;">
+      <div style="display:flex;align-items:flex-start;gap:1.5rem;flex-wrap:wrap;">
+        <div style="font-family:var(--font-game);font-size:3rem;color:var(--neon-cyan);opacity:.3;line-height:1;flex-shrink:0;">01</div>
+        <div style="flex:1;min-width:220px;">
+          <div class="gc-title" style="color:var(--neon-cyan);font-size:1rem;">📏 ESTABLECER NORMAS Y ESTÁNDARES</div>
+          <div class="gc-body" style="margin-top:.5rem;">
+            Las <strong>normas</strong> son los criterios o puntos de referencia con los que se comparará el desempeño real. Deben ser claras, medibles, alcanzables y definidas con tiempo específico (método <strong>SMART</strong>).<br><br>
+            <strong>Tipos de estándares:</strong><br>
+            • <strong style="color:var(--neon-cyan)">Estándares de cantidad:</strong> unidades producidas, ventas realizadas, clientes atendidos.<br>
+            • <strong style="color:var(--neon-green)">Estándares de calidad:</strong> % de productos defectuosos, calificación de satisfacción del cliente.<br>
+            • <strong style="color:var(--neon-yellow)">Estándares de tiempo:</strong> plazo de entrega, tiempo de respuesta, horas por proyecto.<br>
+            • <strong style="color:var(--neon-purple)">Estándares de costo:</strong> presupuesto máximo, costo por unidad, gasto operativo mensual.<br><br>
+            <strong>🇵🇦 Ejemplo — Super 99:</strong> Los estándares son: tiempo máximo de espera en caja = 5 minutos, satisfacción del cliente = mínimo 90%, inventario mínimo de arroz = 500 sacos, pérdida por vencimiento = menos del 1% del stock.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PASO 2: MEDIR DESEMPEÑO -->
+    <div class="gcard gc-y rev" style="margin-bottom:1.2rem;">
+      <div style="display:flex;align-items:flex-start;gap:1.5rem;flex-wrap:wrap;">
+        <div style="font-family:var(--font-game);font-size:3rem;color:var(--neon-yellow);opacity:.3;line-height:1;flex-shrink:0;">02</div>
+        <div style="flex:1;min-width:220px;">
+          <div class="gc-title" style="color:var(--neon-yellow);font-size:1rem;">📊 MEDIR EL DESEMPEÑO REAL</div>
+          <div class="gc-body" style="margin-top:.5rem;">
+            Recopilar datos objetivos y confiables sobre lo que realmente ocurrió durante el período evaluado. La medición debe ser sistemática, oportuna y precisa.<br><br>
+            <strong>¿Qué se mide?</strong><br>
+            • Producción: unidades fabricadas, tiempo empleado, materiales usados.<br>
+            • Finanzas: ingresos reales, gastos reales, utilidad obtenida.<br>
+            • Recursos Humanos: asistencia, productividad por empleado, rotación.<br>
+            • Atención al cliente: número de quejas, tiempo de respuesta, NPS.<br><br>
+            <strong>🇵🇦 Ejemplo — Copa Airlines:</strong> Mide diariamente: porcentaje de vuelos a tiempo, satisfacción del pasajero (encuestas post-vuelo), costo de combustible por milla, tiempo de rotación en tierra de cada aeronave y número de quejas por vuelo.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PASO 3: CORREGIR DESVIACIONES -->
+    <div class="gcard gc-p rev" style="margin-bottom:2rem;">
+      <div style="display:flex;align-items:flex-start;gap:1.5rem;flex-wrap:wrap;">
+        <div style="font-family:var(--font-game);font-size:3rem;color:var(--neon-pink);opacity:.3;line-height:1;flex-shrink:0;">03</div>
+        <div style="flex:1;min-width:220px;">
+          <div class="gc-title" style="color:var(--neon-pink);font-size:1rem;">🔧 CORREGIR DESVIACIONES</div>
+          <div class="gc-body" style="margin-top:.5rem;">
+            Cuando se detecta que los resultados reales se alejan de los estándares, se deben tomar <strong>acciones correctivas</strong>. Las correcciones pueden ser inmediatas (resolver el problema ahora) o preventivas (evitar que vuelva a ocurrir).<br><br>
+            <strong>Tipos de correcciones:</strong><br>
+            • <strong style="color:var(--neon-cyan)">Corrección inmediata:</strong> actuar sobre el síntoma para salvar la situación de urgencia.<br>
+            • <strong style="color:var(--neon-green)">Corrección básica:</strong> identificar y eliminar la causa raíz del problema definitivamente.<br>
+            • <strong style="color:var(--neon-yellow)">Revisión del estándar:</strong> si el estándar era poco realista, se ajusta para el próximo período.<br><br>
+            <strong>Ejemplos de acciones correctivas:</strong><br>
+            • Capacitar al personal que comete errores repetitivos<br>
+            • Cambiar de proveedor por incumplimiento de calidad<br>
+            • Rediseñar el proceso que genera cuellos de botella<br>
+            • Ajustar el presupuesto cuando los costos superan lo planeado<br><br>
+            <strong>🇵🇦 Ejemplo — Banco General:</strong> Detectó que el tiempo de aprobación de créditos superaba las 72 horas (estándar = 48 h). Corrección inmediata: asignar más analistas. Corrección básica: digitalizar el proceso de verificación, reduciendo el tiempo a 24 horas.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEMAFORO -->
+    <h3 style="font-family:var(--font-game);font-weight:700;font-size:1.1rem;margin:0 0 1rem;letter-spacing:1px;text-transform:uppercase;color:var(--neon-cyan);">🚦 Semáforo del Control</h3>
+    <div class="sem rev">
+      <div class="sem-c s-g"><div class="sem-dot dg">✅</div><div class="sem-t">VERDE — En Orden</div><div class="sem-d">Resultados cumplen o superan estándares. Empresa en rumbo correcto. Continuar con el plan sin cambios mayores.</div></div>
+      <div class="sem-c s-a"><div class="sem-dot da">⚠️</div><div class="sem-t">AMARILLO — Alerta</div><div class="sem-d">Pequeñas desviaciones detectadas. Analizar causas y hacer ajustes menores antes de que el problema escale.</div></div>
+      <div class="sem-c s-r"><div class="sem-dot dr">🛑</div><div class="sem-t">ROJO — Urgente</div><div class="sem-d">Desviaciones significativas del plan. Acciones correctivas inmediatas e importantes para rescatar los objetivos.</div></div>
+    </div>
+
+    <!-- TABLA TIPOS -->
+    <table class="gtable rev" style="margin-top:2rem;">
+      <thead><tr><th>Tipo de Control</th><th>¿Cuándo?</th><th>Objetivo</th><th>Ejemplo Panameño</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Preventivo</strong></td><td>Antes de iniciar</td><td>Evitar problemas antes de que ocurran</td><td>Banco General revisa historial crediticio antes de aprobar préstamos</td></tr>
+        <tr><td><strong>Concurrente</strong></td><td>Durante la ejecución</td><td>Detectar y corregir en tiempo real</td><td>Supervisor de Super 99 monitorea cajas durante el turno</td></tr>
+        <tr><td><strong>Posterior</strong></td><td>Después de completar</td><td>Aprender para mejorar en el futuro</td><td>Copa Airlines analiza puntualidad al cierre de cada mes</td></tr>
+      </tbody>
+    </table>
+
+    <!-- HERRAMIENTAS PRESUPUESTALES -->
+    <div class="gdiv"></div>
+    <h3 style="font-family:var(--font-game);font-weight:700;font-size:1.15rem;margin-bottom:.5rem;letter-spacing:1px;text-transform:uppercase;color:var(--neon-green);">💰 Herramientas y Técnicas del Control</h3>
+    <p style="color:var(--muted);font-size:.93rem;line-height:1.7;margin-bottom:1.5rem;">Las herramientas de control se dividen en dos grandes grupos: <strong style="color:var(--neon-green)">presupuestales</strong> (basadas en dinero, tiempo o recursos) y <strong style="color:var(--neon-cyan)">no presupuestales</strong> (basadas en datos cualitativos y cuantitativos no financieros).</p>
+
+    <h4 style="font-family:var(--font-game);font-size:.95rem;color:var(--neon-green);margin-bottom:1rem;letter-spacing:1px;text-transform:uppercase;">A. CONTROL PRESUPUESTAL</h4>
+    <div class="callout co-g rev" style="background:rgba(57,255,20,.04);border-color:rgba(57,255,20,.2);">
+      <p>📋 <strong>¿Qué es el presupuesto?</strong> Es un plan expresado en términos numéricos (dinero, tiempo, unidades, espacio) que sirve como estándar de control. Permite comparar lo que se planeó gastar o producir contra lo que realmente ocurrió. Es la herramienta de control más usada en las empresas.</p>
+    </div>
+
+    <div class="g2 rev" style="margin-bottom:1.2rem;">
+      <div class="gcard gc-g">
+        <div class="gc-icon">💵</div>
+        <div class="gc-title">Presupuesto de Ingresos</div>
+        <div class="gc-body">
+          Proyecta los ingresos esperados por ventas o servicios en un período determinado. Es la base para planificar todos los demás presupuestos.<br><br>
+          <strong>Ejemplo — EmprendePanamá S.A.:</strong><br>
+          Enero: $80,000 (ventas proyectadas)<br>
+          Real obtenido: $72,000<br>
+          <strong style="color:var(--neon-pink)">Desviación: -$8,000 (10% menos)</strong> → Acción: revisar estrategia de ventas, aumentar prospección de nuevos clientes.
+        </div>
+      </div>
+      <div class="gcard gc-c">
+        <div class="gc-icon">⏱️</div>
+        <div class="gc-title">Presupuesto de Tiempo</div>
+        <div class="gc-body">
+          Establece cuánto tiempo se asigna a cada tarea, proyecto o proceso. Permite controlar la eficiencia del uso del tiempo de los empleados.<br><br>
+          <strong>Ejemplo — Proyecto de Diseño Web:</strong><br>
+          Presupuestado: 40 horas para el diseño<br>
+          Real ejecutado: 55 horas<br>
+          <strong style="color:var(--neon-pink)">Desviación: +15 horas (+37.5%)</strong> → Causa: cambios de cliente no documentados. Solución: formalizar solicitudes de cambio por escrito antes de ejecutar.
+        </div>
+      </div>
+    </div>
+
+    <div class="g2 rev" style="margin-bottom:1.2rem;">
+      <div class="gcard gc-y">
+        <div class="gc-icon">📐</div>
+        <div class="gc-title">Presupuesto de Espacio</div>
+        <div class="gc-body">
+          Controla el uso del espacio físico: bodegas, oficinas, locales, áreas de producción. Garantiza que los metros cuadrados se usen eficientemente.<br><br>
+          <strong>Ejemplo — Super 99:</strong><br>
+          Bodega presupuestada para: 800 pallets de producto<br>
+          Uso real: 950 pallets<br>
+          <strong style="color:var(--neon-pink)">Desviación: +150 pallets (18% sobre capacidad)</strong> → Acción: reorganizar el layout, rotar inventario más rápido o rentar espacio externo temporal.
+        </div>
+      </div>
+      <div class="gcard gc-p">
+        <div class="gc-icon">🧱</div>
+        <div class="gc-title">Presupuesto de Materiales y Producto</div>
+        <div class="gc-body">
+          Controla la cantidad de materias primas o productos necesarios para la producción o venta. Evita desperdicios y faltantes.<br><br>
+          <strong>Ejemplo — Panadería San Miguel:</strong><br>
+          Harina presupuestada: 500 kg/semana<br>
+          Uso real: 580 kg/semana<br>
+          <strong style="color:var(--neon-pink)">Desviación: +80 kg (+16%)</strong> → Investigación: empleado no siguió la receta estándar. Acción: capacitación y revisión del manual de producción.
+        </div>
+      </div>
+    </div>
+
+    <div class="gcard gc-y rev" style="margin-bottom:2rem;">
+      <div class="gc-icon">📑</div>
+      <div class="gc-title">Presupuesto de Ingresos y Gastos (Estado de Resultados Proyectado)</div>
+      <div class="gc-body">
+        El presupuesto más completo: integra todos los ingresos proyectados y todos los gastos estimados para calcular la utilidad esperada. Es el "GPS financiero" de la empresa para el período.<br><br>
+        <strong>Estructura básica:</strong><br>
+        <table class="gtable" style="margin-top:.8rem;">
+          <thead><tr><th>Concepto</th><th>Presupuestado</th><th>Real</th><th>Desviación</th></tr></thead>
+          <tbody>
+            <tr><td>Ingresos por ventas</td><td>$100,000</td><td>$92,000</td><td style="color:var(--neon-pink)">-$8,000</td></tr>
+            <tr><td>Costo de ventas</td><td>$55,000</td><td>$53,000</td><td style="color:var(--neon-green)">+$2,000</td></tr>
+            <tr><td>Gastos operativos</td><td>$20,000</td><td>$23,500</td><td style="color:var(--neon-pink)">-$3,500</td></tr>
+            <tr><td><strong>Utilidad neta</strong></td><td><strong>$25,000</strong></td><td><strong>$15,500</strong></td><td style="color:var(--neon-pink)"><strong>-$9,500</strong></td></tr>
+          </tbody>
+        </table>
+        <br>El análisis de estas desviaciones permite identificar en qué área se perdió la rentabilidad y actuar con precisión.
+      </div>
+    </div>
+
+    <!-- CONTROL NO PRESUPUESTAL -->
+    <h4 style="font-family:var(--font-game);font-size:.95rem;color:var(--neon-cyan);margin-bottom:1rem;letter-spacing:1px;text-transform:uppercase;">B. CONTROL NO PRESUPUESTAL</h4>
+    <p style="color:var(--muted);font-size:.93rem;line-height:1.7;margin-bottom:1.5rem;">Complementa al control presupuestal con herramientas cualitativas y cuantitativas que miden aspectos que el dinero no puede capturar completamente.</p>
+
+    <div class="g2 rev" style="margin-bottom:1.2rem;">
+      <div class="gcard gc-c">
+        <div class="gc-icon">📈</div>
+        <div class="gc-title">Datos Estadísticos</div>
+        <div class="gc-body">
+          Análisis de datos numéricos históricos y actuales para identificar tendencias, patrones y desviaciones. Permiten tomar decisiones basadas en evidencia, no en suposiciones.<br><br>
+          <strong>Herramientas:</strong> Gráficas de control, histogramas, diagramas de dispersión, análisis de tendencia.<br><br>
+          <strong>🇵🇦 Ejemplo — Cable & Wireless:</strong> Analiza estadísticas de llamadas de soporte: promedio de llamadas por día, tiempo promedio de resolución, tasa de reincidencia de problemas. Si el tiempo de resolución aumenta un 20%, activan protocolo de refuerzo técnico.
+        </div>
+      </div>
+      <div class="gcard gc-y">
+        <div class="gc-icon">🔎</div>
+        <div class="gc-title">Auditoría Operacional</div>
+        <div class="gc-body">
+          Evaluación sistemática e independiente de los procesos, procedimientos y operaciones de la empresa para verificar su eficiencia, efectividad y cumplimiento de normas.<br><br>
+          <strong>Tipos:</strong> Auditoría interna (realizada por la propia empresa) y externa (realizada por auditores independientes).<br><br>
+          <strong>🇵🇦 Ejemplo — Ministerio de Salud:</strong> Realiza auditorías operacionales en hospitales para verificar que los protocolos médicos se siguen correctamente, que los medicamentos están bien almacenados y que los registros de pacientes están completos y actualizados.
+        </div>
+      </div>
+    </div>
+
+    <div class="g2 rev" style="margin-bottom:1.2rem;">
+      <div class="gcard gc-p">
+        <div class="gc-icon">📋</div>
+        <div class="gc-title">Informes y Análisis</div>
+        <div class="gc-body">
+          Documentos escritos que resumen los resultados obtenidos, identifican las causas de las desviaciones y proponen recomendaciones de mejora. Son la base para la toma de decisiones gerenciales.<br><br>
+          <strong>Tipos de informes:</strong><br>
+          • <strong>Informe diario:</strong> producción del turno, ventas del día, incidentes.<br>
+          • <strong>Informe semanal:</strong> avance de proyectos, cumplimiento de metas parciales.<br>
+          • <strong>Informe mensual:</strong> resultados financieros, indicadores de gestión.<br>
+          • <strong>Informe anual:</strong> resultados globales, lecciones aprendidas, plan siguiente año.<br><br>
+          <strong>🇵🇦 Ejemplo:</strong> El Gerente Comercial de Rodelag recibe cada lunes un informe de ventas del fin de semana con comparación vs. el período anterior y análisis de los productos más y menos vendidos.
+        </div>
+      </div>
+      <div class="gcard gc-g">
+        <div class="gc-icon">👁️</div>
+        <div class="gc-title">Observación Personal</div>
+        <div class="gc-body">
+          El gerente o supervisor observa directamente el trabajo de su equipo en el lugar de operaciones. Es el método más antiguo y sigue siendo uno de los más efectivos para detectar problemas que los datos no capturan.<br><br>
+          <strong>Ventajas:</strong> Retroalimentación inmediata, detecta actitudes y comportamientos, genera confianza con el equipo.<br><br>
+          <strong>Desventajas:</strong> Consume tiempo del gerente, puede crear sensación de vigilancia excesiva si no se maneja bien.<br><br>
+          <strong>🇵🇦 Ejemplo — McDonald's Panamá:</strong> Los gerentes de turno realizan recorridos cada 30 minutos observando tiempos de preparación, limpieza, atención al cliente y cumplimiento de estándares de calidad en cada estación de trabajo.
+        </div>
+      </div>
+    </div>
+
+    <!-- RESUMEN COMPARATIVO -->
+    <div class="callout co-c rev">
+      <p>📊 <strong>Resumen: Presupuestal vs No Presupuestal</strong><br><br>
+      El <em>control presupuestal</em> es ideal para medir resultados financieros y de recursos (dinero, tiempo, materiales, espacio). El <em>control no presupuestal</em> es esencial para evaluar calidad de procesos, comportamientos, eficiencia operativa y cumplimiento de normas. Las empresas exitosas combinan ambos tipos para tener una visión completa de su desempeño.</p>
+    </div>
+
+    <div class="tags" style="margin-top:2rem;"><span class="tag tc">Presupuesto</span><span class="tag ty">KPIs</span><span class="tag tp">Auditoría</span><span class="tag tg">MEDUCA Comp. 4</span></div><br>
+    <button class="gbtn yellow" onclick="completeMod(6)">⚡ Completar Módulo +150 XP</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MÓDULO 7 — ENFOQUE HUMANO
+══════════════════════════════════════════ -->
+<div class="mod-section" id="humano" data-mod="7">
+  <div class="mod-bg-num">07</div>
+  <div class="mod-inner">
+    <div class="mod-header rev">
+      <div class="mod-badge"><div class="mod-badge-lv">LVL</div><div class="mod-badge-n">07</div></div>
+      <div class="mod-header-text">
+        <div class="mod-tag">Módulo 7 — Final Boss</div>
+        <h2 class="mod-h2">El Enfoque <span class="glow-pk">Humano</span></h2>
+        <p class="mod-desc">Las personas son el recurso más valioso de cualquier organización. Sin talento humano motivado, ninguna estrategia funciona.</p>
+      </div>
+    </div>
+
+    <div class="img-banner rev">
+      <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=1200&q=80&fit=crop" alt="Trabajo en equipo y personas">
+      <div class="img-banner-overlay">
+        <div class="img-banner-text">
+          <div class="ibt-label">▶ El descubrimiento que cambió todo</div>
+          <div class="ibt-title">Las personas no son máquinas</div>
+          <div class="ibt-desc">Elton Mayo y los estudios de Hawthorne (1927-1932) lo demostraron</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout co-p rev">
+      <p>🔬 <strong>Los Estudios de Hawthorne:</strong> Elton Mayo descubrió que la productividad aumentaba cuando se prestaba <strong>atención a los empleados</strong>, cuando se sentían parte de un grupo y cuando las relaciones humanas eran positivas. Esto marcó el inicio del movimiento de Relaciones Humanas en la administración moderna.</p>
+    </div>
+
+    <h3 style="font-family:var(--font-game);font-weight:700;font-size:1.1rem;margin-bottom:1rem;letter-spacing:1px;text-transform:uppercase;color:var(--neon-purple);">🔺 Pirámide de Maslow — Pasa el cursor sobre cada nivel</h3>
+    <div class="maslow-wrap rev">
+      <div class="maslow">
+        <div class="ml m5"><span>🌟</span><span>Autorrealización</span><div class="ml-tip">Alcanzar todo el potencial. Creatividad, propósito, contribución al mundo.</div></div>
+        <div class="ml m4"><span>🏆</span><span>Reconocimiento y Estima</span><div class="ml-tip">Respeto propio y de los demás. Logros, reputación, reconocimiento laboral.</div></div>
+        <div class="ml m3"><span>👥</span><span>Sociales y de Pertenencia</span><div class="ml-tip">Amor, amistad, trabajo en equipo. Sentir que se pertenece a un grupo.</div></div>
+        <div class="ml m2"><span>🛡️</span><span>Seguridad y Protección</span><div class="ml-tip">Estabilidad laboral, salud, vivienda, protección ante el peligro.</div></div>
+        <div class="ml m1"><span>🍎</span><span>Necesidades Fisiológicas</span><div class="ml-tip">Alimentación, agua, descanso, temperatura adecuada. Las más urgentes.</div></div>
+      </div>
+    </div>
+
+    <div class="callout co-c rev">
+      <p>💼 <strong>Aplicación empresarial:</strong> Un empleado sin seguridad laboral <em>nunca</em> podrá enfocarse en la creatividad e innovación. Las empresas exitosas primero aseguran condiciones dignas, luego construyen cultura de equipo, reconocen logros y finalmente crean oportunidades de desarrollo personal.</p>
+    </div>
+
+    <div class="g2 rev" style="margin-bottom:2rem;">
+      <div class="gcard gc-p"><div class="gc-icon">😤</div><div class="gc-title">Teoría X — Visión Negativa</div><div class="gc-body">El gerente cree que los empleados son perezosos, evitan el trabajo y deben ser controlados y amenazados.<br><br><strong>Resultado:</strong> Estilo autoritario, microgestión, desconfianza, alta rotación y baja creatividad.<br><br><em>La profecía autocumplida: si tratas a las personas como perezosas, eventualmente lo serán.</em></div></div>
+      <div class="gcard gc-c"><div class="gc-icon">😊</div><div class="gc-title">Teoría Y — Visión Positiva</div><div class="gc-body">El gerente cree que los empleados son creativos, responsables y se motivan cuando el trabajo es significativo.<br><br><strong>Resultado:</strong> Estilo participativo, delegación efectiva, confianza mutua, mayor compromiso.<br><br><em>Google permite que empleados usen el 20% de su tiempo en proyectos propios. Así nacieron Gmail y Google Maps.</em></div></div>
+    </div>
+
+    <h3 style="font-family:var(--font-game);font-weight:700;font-size:1.1rem;margin-bottom:1rem;letter-spacing:1px;text-transform:uppercase;color:var(--neon-green);">🌱 Factores de Motivación Modernos</h3>
+    <div class="g3 rev">
+      <div class="gcard gc-g"><div class="gc-icon">🎯</div><div class="gc-title">Propósito y Significado</div><div class="gc-body">Saber que el trabajo contribuye a algo mayor. Las personas trabajan mejor cuando sienten que marcan una diferencia real.</div></div>
+      <div class="gcard gc-c"><div class="gc-icon">🌱</div><div class="gc-title">Desarrollo y Crecimiento</div><div class="gc-body">Oportunidades de aprender, ascender y desarrollar nuevas habilidades. La estancación mata la motivación.</div></div>
+      <div class="gcard gc-y"><div class="gc-icon">🏆</div><div class="gc-title">Reconocimiento</div><div class="gc-body">Un sincero "¡buen trabajo!" puede ser más motivador que un bono. Que los logros sean vistos y celebrados.</div></div>
+      <div class="gcard gc-p"><div class="gc-icon">🤝</div><div class="gc-title">Relaciones Positivas</div><div class="gc-body">Compañeros que se apoyan y disfrutan trabajar juntos. El ambiente laboral es clave para retener el talento.</div></div>
+      <div class="gcard gc-g"><div class="gc-icon">🔓</div><div class="gc-title">Autonomía y Confianza</div><div class="gc-body">Libertad para decidir cómo hacer el trabajo. La microgestión es el principal factor de renuncia voluntaria.</div></div>
+      <div class="gcard gc-c"><div class="gc-icon">⚖️</div><div class="gc-title">Equilibrio Vida-Trabajo</div><div class="gc-body">Horarios flexibles, respeto del tiempo personal. Fundamental para la salud mental del colaborador.</div></div>
+    </div>
+
+    <div class="gdiv"></div>
+    <h3 style="font-family:var(--font-game);font-weight:700;font-size:1.1rem;margin-bottom:1rem;letter-spacing:1px;text-transform:uppercase;color:var(--neon-cyan);">📋 Indicadores MEDUCA — ¿Qué ya dominas?</h3>
+    <div class="chklist" id="chklist">
+      <div class="chi" onclick="toggleCh(this)"><div class="ch-box"></div><div class="ch-t">Identifico y describo correctamente las cuatro etapas del proceso administrativo.</div></div>
+      <div class="chi" onclick="toggleCh(this)"><div class="ch-box"></div><div class="ch-t">Explico los principios de organización y argumento su importancia en la empresa.</div></div>
+      <div class="chi" onclick="toggleCh(this)"><div class="ch-box"></div><div class="ch-t">Construyo e interpreto organigramas identificando niveles jerárquicos y relaciones de autoridad.</div></div>
+      <div class="chi" onclick="toggleCh(this)"><div class="ch-box"></div><div class="ch-t">Diferencio los tipos de comunicación: vertical, lateral e informal.</div></div>
+      <div class="chi" onclick="toggleCh(this)"><div class="ch-box"></div><div class="ch-t">Reconozco y analizo el lenguaje no verbal (señas, gestos, postura) en el entorno laboral.</div></div>
+      <div class="chi" onclick="toggleCh(this)"><div class="ch-box"></div><div class="ch-t">Analizo los tipos de liderazgo, características, ventajas y desventajas.</div></div>
+      <div class="chi" onclick="toggleCh(this)"><div class="ch-box"></div><div class="ch-t">Aplico las fases del control administrativo y propongo acciones correctivas.</div></div>
+      <div class="chi" onclick="toggleCh(this)"><div class="ch-box"></div><div class="ch-t">Relaciono Maslow y Teoría X-Y con la motivación laboral en contextos reales.</div></div>
+      <div class="chi" onclick="toggleCh(this)"><div class="ch-box"></div><div class="ch-t">Valoro el factor humano como recurso estratégico fundamental en la organización.</div></div>
+    </div>
+
+    <div class="tags" style="margin-top:2rem;"><span class="tag tc">Relaciones Humanas</span><span class="tag ty">Motivación</span><span class="tag tv">Psicología Org.</span><span class="tag tg">MEDUCA Final</span></div><br>
+    <button class="gbtn pink" onclick="completeMod(7)">🏆 ¡COMPLETAR JUEGO! +200 XP</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     GLOSARIO — 20 TÉRMINOS CON EJEMPLOS
+══════════════════════════════════════════ -->
+<div class="mod-section" id="glosario" style="background:linear-gradient(180deg,var(--bg2),var(--bg));">
+  <div class="mod-bg-num" style="opacity:.015;">GLO</div>
+  <div class="mod-inner">
+
+    <!-- HEADER -->
+    <div class="mod-header rev">
+      <div class="mod-badge" style="background:linear-gradient(135deg,rgba(0,255,247,.15),rgba(57,255,20,.1));border-color:rgba(0,255,247,.4);">
+        <div class="mod-badge-lv">REF</div>
+        <div class="mod-badge-n" style="font-size:.8rem;">GLO</div>
+      </div>
+      <div class="mod-header-text">
+        <div class="mod-tag">Referencia Completa · 20 Términos Esenciales</div>
+        <h2 class="mod-h2">📖 <span class="glow-c">Glosario</span> Empresarial</h2>
+        <p class="mod-desc">Domina el vocabulario de la Gestión Empresarial. Cada término incluye definición completa, ejemplo real de Panamá y contexto de uso. ¡Aprende los términos y luego pon a prueba tus conocimientos en el quiz!</p>
+      </div>
+    </div>
+
+    <!-- SEARCH BAR -->
+    <div class="rev" style="margin-bottom:2rem;max-width:560px;">
+      <input type="text" id="glosSearch" placeholder="🔍  Buscar término, definición o ejemplo..."
+        oninput="filterGlos(this.value)"
+        style="width:100%;background:rgba(0,255,247,.04);border:1px solid rgba(0,255,247,.25);border-radius:8px;padding:.9rem 1.3rem;color:var(--text);font-family:var(--font-body);font-size:.9rem;outline:none;transition:all .2s;letter-spacing:.3px;"
+        onfocus="this.style.borderColor='var(--neon-cyan)';this.style.boxShadow='0 0 20px rgba(0,255,247,.1)'"
+        onblur="this.style.borderColor='rgba(0,255,247,.25)';this.style.boxShadow='none'">
+      <div style="display:flex;gap:.5rem;margin-top:.8rem;flex-wrap:wrap;" id="glosCats"></div>
+    </div>
+
+    <!-- TERMS COUNT -->
+    <div class="rev" style="margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem;">
+      <div style="font-family:var(--font-game);font-size:.65rem;letter-spacing:2px;color:var(--muted);">MOSTRANDO <span id="glosCount" style="color:var(--neon-cyan);">20</span> TÉRMINOS</div>
+      <div style="flex:1;height:1px;background:var(--border2);"></div>
+      <button onclick="showGlosQuiz()" style="background:linear-gradient(135deg,var(--neon-cyan),var(--neon-purple));color:#030712;font-family:var(--font-game);font-weight:700;font-size:.72rem;letter-spacing:1.5px;padding:.55rem 1.2rem;border-radius:6px;border:none;cursor:pointer;transition:all .2s;" onmouseenter="this.style.transform='scale(1.05)'" onmouseleave="this.style.transform='scale(1)'">🎮 IR AL QUIZ →</button>
+    </div>
+
+    <!-- TERMS GRID -->
+    <div id="glosGrid" class="rev" style="display:grid;gap:1rem;"></div>
+
+    <!-- ══ QUIZ SECTION ══ -->
+    <div id="glosQuizSection" style="display:none;margin-top:3rem;">
+      <div style="height:2px;background:linear-gradient(90deg,transparent,var(--neon-cyan),var(--neon-purple),transparent);margin-bottom:2.5rem;"></div>
+
+      <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap;">
+        <div class="mod-badge" style="background:linear-gradient(135deg,rgba(255,45,120,.2),rgba(191,0,255,.15));border-color:rgba(255,45,120,.4);width:60px;height:60px;">
+          <div class="mod-badge-lv" style="color:var(--neon-pink);">QUIZ</div>
+          <div class="mod-badge-n" style="font-size:.7rem;">GLS</div>
+        </div>
+        <div>
+          <div style="font-family:var(--font-game);font-size:.6rem;letter-spacing:2px;color:var(--neon-pink);margin-bottom:.3rem;">ACTIVIDAD INTERACTIVA</div>
+          <h3 style="font-family:var(--font-game);font-weight:800;font-size:1.4rem;letter-spacing:1px;text-transform:uppercase;">Quiz del <span style="background:linear-gradient(90deg,var(--neon-pink),var(--neon-purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Glosario</span></h3>
+        </div>
+      </div>
+
+      <p style="color:var(--muted);font-size:.9rem;line-height:1.7;margin-bottom:2rem;">Pon a prueba tu dominio del vocabulario empresarial. El quiz tiene <strong style="color:var(--text);">20 preguntas</strong> de diferentes tipos: definición→término, término→definición, escenario real y selección de ejemplo. ¡Cada respuesta correcta suma puntos!</p>
+
+      <!-- STATS BAR -->
+      <div style="display:flex;gap:1.5rem;margin-bottom:2rem;flex-wrap:wrap;" id="quizStats">
+        <div style="background:rgba(0,255,247,.06);border:1px solid rgba(0,255,247,.2);border-radius:8px;padding:.8rem 1.4rem;text-align:center;">
+          <div style="font-family:var(--font-game);font-size:1.5rem;font-weight:700;color:var(--neon-cyan);" id="qzScore">0</div>
+          <div style="font-size:.7rem;color:var(--muted);letter-spacing:1px;margin-top:.1rem;">PUNTOS</div>
+        </div>
+        <div style="background:rgba(57,255,20,.06);border:1px solid rgba(57,255,20,.2);border-radius:8px;padding:.8rem 1.4rem;text-align:center;">
+          <div style="font-family:var(--font-game);font-size:1.5rem;font-weight:700;color:var(--neon-green);" id="qzCorrect">0</div>
+          <div style="font-size:.7rem;color:var(--muted);letter-spacing:1px;margin-top:.1rem;">CORRECTAS</div>
+        </div>
+        <div style="background:rgba(255,45,120,.06);border:1px solid rgba(255,45,120,.2);border-radius:8px;padding:.8rem 1.4rem;text-align:center;">
+          <div style="font-family:var(--font-game);font-size:1.5rem;font-weight:700;color:var(--neon-pink);" id="qzWrong">0</div>
+          <div style="font-size:.7rem;color:var(--muted);letter-spacing:1px;margin-top:.1rem;">INCORRECTAS</div>
+        </div>
+        <div style="background:rgba(255,230,0,.06);border:1px solid rgba(255,230,0,.2);border-radius:8px;padding:.8rem 1.4rem;text-align:center;">
+          <div style="font-family:var(--font-game);font-size:1.5rem;font-weight:700;color:var(--neon-yellow);" id="qzNum">1/20</div>
+          <div style="font-size:.7rem;color:var(--muted);letter-spacing:1px;margin-top:.1rem;">PREGUNTA</div>
+        </div>
+      </div>
+
+      <!-- PROGRESS DOTS -->
+      <div style="display:flex;gap:.35rem;margin-bottom:1.8rem;flex-wrap:wrap;" id="qzDots"></div>
+
+      <!-- QUESTION BOX -->
+      <div id="qzBox" style="background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:12px;padding:2rem;max-width:780px;">
+        <div id="qzType" style="font-family:var(--font-game);font-size:.6rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--neon-purple);margin-bottom:.8rem;"></div>
+        <div id="qzQ" style="font-family:var(--font-head);font-size:1.1rem;font-weight:700;line-height:1.55;margin-bottom:1.5rem;color:var(--text);"></div>
+        <div id="qzOpts" style="display:grid;gap:.7rem;"></div>
+        <div id="qzFb" style="display:none;margin-top:1.2rem;padding:1rem 1.3rem;border-radius:8px;font-size:.88rem;line-height:1.65;"></div>
+        <div style="margin-top:1.5rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+          <button id="qzNextBtn" onclick="nextQz()" style="display:none;background:linear-gradient(135deg,var(--neon-cyan),var(--neon-purple));color:#030712;font-family:var(--font-game);font-weight:700;font-size:.75rem;letter-spacing:1.5px;padding:.7rem 1.5rem;border-radius:6px;border:none;cursor:pointer;transition:transform .15s;" onmouseenter="this.style.transform='translateY(-2px)'" onmouseleave="this.style.transform='none'">SIGUIENTE ▶</button>
+        </div>
+      </div>
+
+      <!-- RESULTS SCREEN -->
+      <div id="qzResults" style="display:none;text-align:center;padding:2.5rem;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:12px;max-width:780px;">
+        <div id="qzResEmoji" style="font-size:5rem;display:block;margin-bottom:1rem;"></div>
+        <div id="qzResTitle" style="font-family:var(--font-game);font-weight:800;font-size:1.6rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:.8rem;"></div>
+        <div id="qzResScore" style="font-family:var(--font-game);font-size:1.1rem;color:var(--neon-yellow);margin-bottom:1rem;"></div>
+        <div id="qzResMsg" style="color:var(--muted);font-size:.92rem;line-height:1.7;margin-bottom:1.5rem;max-width:500px;margin-left:auto;margin-right:auto;"></div>
+        <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+          <button onclick="restartQz()" style="background:linear-gradient(135deg,var(--neon-cyan),var(--neon-purple));color:#030712;font-family:var(--font-game);font-weight:700;font-size:.78rem;letter-spacing:1.5px;padding:.8rem 1.8rem;border-radius:6px;border:none;cursor:pointer;">🔄 REINTENTAR</button>
+          <button onclick="document.getElementById('glosQuizSection').style.display='none';document.getElementById('glosGrid').scrollIntoView({behavior:'smooth'})" style="background:transparent;border:1px solid rgba(0,255,247,.4);color:var(--neon-cyan);font-family:var(--font-game);font-weight:700;font-size:.78rem;letter-spacing:1.5px;padding:.8rem 1.8rem;border-radius:6px;cursor:pointer;">📖 VER GLOSARIO</button>
+        </div>
+      </div>
+
+    </div><!-- end quiz section -->
+  </div>
+</div>
+
+<!-- PROGRESS BAR -->
+<div class="prog-bar">
+  <div class="prog-in">
+    <span class="prog-lbl" id="progLbl">PROGRESO: 0/7</span>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    <div class="badges">
+      <span class="bdg" id="b1">📋</span>
+      <span class="bdg" id="b2">🏗️</span>
+      <span class="bdg" id="b3">📊</span>
+      <span class="bdg" id="b4">💬</span>
+      <span class="bdg" id="b5">🎯</span>
+      <span class="bdg" id="b6">🔍</span>
+      <span class="bdg" id="b7">❤️</span>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-logo">GE · XP</div>
+  <div class="foot-sub">
+    Desarrollado para estudiantes de Gestión Empresarial<br>
+    Bachiller en Comercio · Ministerio de Educación (MEDUCA) · República de Panamá<br><br>
+    <span class="foot-glow">¡Tú eres el futuro empresarial de Panamá! 🇵🇦🚀</span>
+  </div>
+</footer>
+
+<script>
+// ══ CURSOR ══
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let rx=0,ry=0,mx=0,my=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cur.style.left=(mx-6)+'px';cur.style.top=(my-6)+'px';
+});
+function animRing(){
+  rx+=(mx-rx-18)*.12;ry+=(my-ry-18)*.12;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+document.querySelectorAll('button,a,.flip-card,.level-card,.chi,.ml').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.transform='scale(2)';});
+  el.addEventListener('mouseleave',()=>{cur.style.transform='scale(1)';});
+});
+
+// ══ REVEAL ══
+const revObs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');});
+},{threshold:0.08});
+document.querySelectorAll('.rev,.rev-l,.rev-r').forEach(r=>revObs.observe(r));
+
+// ══ LEVEL BARS ══
+const lcObs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.lc-fill').forEach(f=>{
+        setTimeout(()=>f.style.width='15%',300);
+      });
+    }
+  });
+},{threshold:.3});
+document.querySelectorAll('.level-card').forEach(c=>lcObs.observe(c));
+
+// ══ XP & PROGRESS ══
+let done=new Set(), xp=0;
+function completeMod(n){
+  if(done.has(n))return;
+  done.add(n);
+  xp += n===7?200:150;
+  document.getElementById('navXP').textContent='⚡ '+xp+' XP';
+  const pct=(done.size/7)*100;
+  document.getElementById('progFill').style.width=pct+'%';
+  document.getElementById('progLbl').textContent='PROGRESO: '+done.size+'/7';
+  const b=document.getElementById('b'+n);
+  if(b)b.classList.add('on');
+  // Update level card bar
+  const fills=document.querySelectorAll('.lc-fill');
+  if(fills[n-1])fills[n-1].style.width='100%';
+  if(done.size===7){
+    setTimeout(()=>{
+      document.getElementById('navXP').textContent='⚡ '+xp+' XP 🏆';
+      alert('🏆 ¡GAME COMPLETE!\n\n⚡ XP Total: '+xp+'\n\n¡Completaste todos los módulos de Gestión Empresarial!\n¡Eres el MVP del Bachiller en Comercio! 🇵🇦');
+    },400);
+  }
+}
+
+// ══ CHECKLIST ══
+function toggleCh(el){
+  el.classList.toggle('chkd');
+  el.querySelector('.ch-box').textContent=el.classList.contains('chkd')?'✓':'';
+}
+
+// ══ QUIZ 1 ══
+const q1Data=[
+  {q:'¿Qué principio establece que cada empleado debe recibir órdenes de un solo jefe?',opts:['División del trabajo','Unidad de mando','Coordinación','Delegación'],ans:1,exp:'La unidad de mando evita la confusión que genera tener dos superiores con órdenes contradictorias.'},
+  {q:'Una empresa divide su trabajo en departamentos especializados: ventas, finanzas, RRHH y TI. ¿Qué principio aplica?',opts:['Unidad de mando','Coordinación','División del trabajo','Flexibilidad'],ans:2,exp:'La división del trabajo permite especialización y mayor eficiencia en cada función.'},
+  {q:'El Gerente de Ventas le da a su supervisor la capacidad de aprobar descuentos sin consultar. ¿Qué principio es?',opts:['Coordinación','Delegación','Jerarquía','Amplitud'],ans:1,exp:'La delegación transfiere autoridad para tomar decisiones a niveles inferiores.'},
+  {q:'Producción y compras se reúnen semanalmente para sincronizar sus planes. ¿Qué principio aplican?',opts:['Delegación','División del trabajo','Coordinación','Unidad de mando'],ans:2,exp:'La coordinación integra el trabajo de diferentes áreas para lograr objetivos comunes.'},
+  {q:'¿Cuál es la consecuencia negativa de NO aplicar la unidad de mando?',opts:['Mayor productividad','Confusión y conflictos','Mejor coordinación','Más creatividad'],ans:1,exp:'Sin unidad de mando, los empleados reciben instrucciones contradictorias generando conflictos.'},
+];
+let q1i=0,q1sc=0,q1ans=false;
+function renderQ1(){
+  const d=q1Data[q1i];
+  const dots=document.getElementById('q1Dots');
+  dots.innerHTML='';
+  q1Data.forEach((_,i)=>{const dv=document.createElement('div');dv.className='qdot'+(i<q1i?' done':i===q1i?' cur':'');dots.appendChild(dv);});
+  document.getElementById('q1Cnt').textContent=`${q1i+1} / ${q1Data.length}`;
+  document.getElementById('q1Text').textContent=d.q;
+  const opts=document.getElementById('q1Opts');
+  opts.innerHTML='';
+  d.opts.forEach((o,i)=>{const b=document.createElement('button');b.className='q-opt';b.textContent=o;b.onclick=()=>ansQ1(i,b);opts.appendChild(b);});
+  document.getElementById('q1Next').style.display='none';
+  const fb=document.getElementById('q1Fb');fb.className='q-fb';fb.textContent='';
+  q1ans=false;
+}
+function ansQ1(i,btn){
+  if(q1ans)return;q1ans=true;
+  const d=q1Data[q1i];
+  document.querySelectorAll('#q1Opts .q-opt')[d.ans].classList.add('ok');
+  const fb=document.getElementById('q1Fb');
+  if(i===d.ans){q1sc++;fb.className='q-fb show ok';fb.textContent='✅ ¡Correcto! '+d.exp;}
+  else{btn.classList.add('no');fb.className='q-fb show no';fb.textContent='❌ Incorrecto. '+d.exp;}
+  document.getElementById('q1Next').style.display='flex';
+  if(q1i===q1Data.length-1)document.getElementById('q1Next').textContent='Ver resultado 🏆';
+}
+function nxtQ1(){
+  q1i++;
+  if(q1i>=q1Data.length){
+    document.getElementById('q1Sc').textContent='Score: '+q1sc+'/'+q1Data.length;
+    document.getElementById('q1Text').textContent='¡Quiz completado!';
+    document.getElementById('q1Opts').innerHTML='';
+    document.getElementById('q1Next').style.display='none';
+    const fb=document.getElementById('q1Fb');
+    fb.className='q-fb show '+(q1sc>=4?'ok':'no');
+    fb.textContent=q1sc>=4?'🏆 ¡Excelente! Dominas los principios de organización.':'💪 Repasa y vuelve a intentarlo. ¡Tú puedes!';
+  }else renderQ1();
+}
+renderQ1();
+
+// ══ COMM GAME ══
+const cgData=[
+  {sc:'El Director General envía un correo a todo el personal anunciando el nuevo horario de trabajo.',ans:'Vertical Descendente',opts:['Vertical Descendente','Lateral / Horizontal','Informal','No Verbal']},
+  {sc:'La jefa de contabilidad envía un informe mensual de gastos a la Gerente Financiera.',ans:'Vertical Ascendente',opts:['Vertical Ascendente','Lateral / Horizontal','Informal','No Verbal']},
+  {sc:'Los coordinadores de ventas de diferentes sucursales se reúnen para alinear estrategias del mes.',ans:'Lateral / Horizontal',opts:['Vertical Descendente','Lateral / Horizontal','Informal','No Verbal']},
+  {sc:'En el pasillo, empleados comentan que la empresa se fusionará aunque nadie oficial lo confirmó.',ans:'Informal',opts:['Vertical Descendente','Lateral / Horizontal','Informal','No Verbal']},
+  {sc:'Durante la presentación, el gerente asiente con la cabeza mientras el empleado habla.',ans:'No Verbal',opts:['Vertical Descendente','Lateral / Horizontal','Informal','No Verbal']},
+  {sc:'Una empleada cruza los brazos y frunce el ceño durante la reunión sin decir nada.',ans:'No Verbal',opts:['Vertical Ascendente','Lateral / Horizontal','Informal','No Verbal']},
+  {sc:'El supervisor de turno explica al supervisor del siguiente turno cómo quedó la producción.',ans:'Lateral / Horizontal',opts:['Vertical Descendente','Lateral / Horizontal','Vertical Ascendente','No Verbal']},
+];
+let cgi=0,cgp=0,cga=false;
+function renderCg(){
+  if(cgi>=cgData.length){
+    document.getElementById('cgSc').textContent='🎮 ¡Juego completado!';
+    document.getElementById('cgOpts').innerHTML='';
+    document.getElementById('cgFinal').style.display='block';
+    document.getElementById('cgFinal').textContent='Score final: '+cgp+'/'+cgData.length+' ⭐';
+    document.getElementById('cgNext').style.display='none';
+    return;
+  }
+  const d=cgData[cgi];
+  document.getElementById('cgSc').textContent='📌 Situación '+(cgi+1)+'/'+cgData.length+': '+d.sc;
+  const opts=document.getElementById('cgOpts');
+  opts.innerHTML='';
+  d.opts.forEach(o=>{const b=document.createElement('button');b.className='cg-o';b.textContent=o;b.onclick=()=>ansCg(o,b,d);opts.appendChild(b);});
+  document.getElementById('cgFb').className='q-fb';
+  document.getElementById('cgNext').style.display='none';
+  cga=false;
+}
+function ansCg(o,btn,d){
+  if(cga)return;cga=true;
+  const fb=document.getElementById('cgFb');
+  if(o===d.ans){btn.classList.add('ok');cgp++;document.getElementById('cgPts').textContent=cgp;fb.className='q-fb show ok';fb.textContent='✅ ¡Correcto! Es comunicación '+d.ans+'.';}
+  else{btn.classList.add('no');document.querySelectorAll('.cg-o').forEach(b=>{if(b.textContent===d.ans)b.classList.add('ok');});fb.className='q-fb show no';fb.textContent='❌ La respuesta es: '+d.ans+'.';}
+  document.getElementById('cgNext').style.display='flex';
+}
+function nxtCg(){cgi++;renderCg();}
+renderCg();
+
+// ══ LEADER TEST ══
+const ltQs=[
+  {q:'Tu equipo comete un error grave. ¿Qué haces primero?',opts:[{t:'Tomo el control y doy instrucciones claras inmediatamente.',v:'A'},{t:'Reúno al equipo para analizar juntos qué falló.',v:'D'},{t:'Confío en que ellos lo resolverán; estoy disponible si me necesitan.',v:'L'},{t:'Uso este momento para inspirar al equipo hacia algo mejor.',v:'T'}]},
+  {q:'¿Cómo prefieres motivar a tu equipo?',opts:[{t:'Con reglas claras y consecuencias si no se cumplen.',v:'A'},{t:'Escuchando sus ideas y valorando sus aportes.',v:'D'},{t:'Dándoles libertad total para que fluyan.',v:'L'},{t:'Compartiendo una misión inspiradora más grande que nosotros.',v:'T'}]},
+  {q:'¿Cómo tomas las decisiones importantes?',opts:[{t:'Analizo todo y decido solo. Más rápido y eficiente.',v:'A'},{t:'Consulto con todos y decido con consenso.',v:'D'},{t:'Dejo que el equipo decida; yo solo coordino.',v:'L'},{t:'Elijo lo que nos acerca más a nuestra visión de largo plazo.',v:'T'}]},
+  {q:'Un empleado nuevo muy talentoso comete errores frecuentes. ¿Cómo lo manejas?',opts:[{t:'Le explico exactamente cómo hacer cada tarea y lo superviso de cerca.',v:'A'},{t:'Me reúno con él para entender sus dificultades y diseñar un plan juntos.',v:'D'},{t:'Le doy espacio para equivocarse y aprender solo.',v:'L'},{t:'Le comparto mi visión de hacia dónde va la empresa y su rol clave.',v:'T'}]},
+  {q:'¿Qué elemento del trabajo valoras más como líder?',opts:[{t:'Que todo se haga a tiempo siguiendo las reglas.',v:'A'},{t:'Que el equipo se sienta escuchado y parte del proceso.',v:'D'},{t:'Que cada persona tenga libertad de expresar su forma de trabajar.',v:'L'},{t:'Que el trabajo tenga impacto real y transforme algo positivamente.',v:'T'}]},
+];
+const ltRes={
+  A:{em:'👊',t:'Líder Autocrático',d:'Eres decisivo y tomas el control cuando la situación lo requiere. Tu fortaleza es la rapidez en la acción. Tu reto: aprender a escuchar más al equipo, porque las mejores ideas pueden venir de cualquier nivel.'},
+  D:{em:'🤝',t:'Líder Democrático',d:'Valoras profundamente la participación y construyes equipos donde todos se sienten importantes. Eres excelente creando ambientes colaborativos. Tu reto: ser más ágil en situaciones de urgencia.'},
+  L:{em:'🌊',t:'Líder Laissez-faire',d:'Confías plenamente en las capacidades de tu equipo. Eres ideal para liderar expertos y fomentar la innovación. Tu reto: saber cuándo el equipo necesita más dirección y estructura.'},
+  T:{em:'🔥',t:'Líder Transformacional',d:'Inspiras con visión de futuro poderosa. Logras que las personas quieran dar más de lo que creían posible. Transformas organizaciones y vidas. ¡El líder que el mundo necesita hoy!'},
+};
+let lti=0,ltv={A:0,D:0,L:0,T:0};
+function renderLt(){
+  const c=document.getElementById('ltContent');
+  if(lti>=ltQs.length){
+    const w=Object.entries(ltv).sort((a,b)=>b[1]-a[1])[0][0];
+    const r=ltRes[w];
+    c.innerHTML=`<div class="lt-res"><span class="lt-em">${r.em}</span><div class="lt-t">${r.t}</div><div class="lt-d">${r.d}</div><br><button class="gbtn" onclick="resetLt()">🔄 Repetir Test</button></div>`;
+    return;
+  }
+  const q=ltQs[lti];
+  c.innerHTML=`<div style="font-family:var(--font-game);font-size:.65rem;color:var(--muted);margin-bottom:.7rem;letter-spacing:2px;">PREGUNTA ${lti+1} DE ${ltQs.length}</div><div class="lt-q">${q.q}</div><div class="lt-opts">${q.opts.map(o=>`<button class="lt-o" onclick="ansLt('${o.v}',this)">${o.t}</button>`).join('')}</div>`;
+}
+function ansLt(v,btn){
+  document.querySelectorAll('.lt-o').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');ltv[v]++;
+  setTimeout(()=>{lti++;renderLt();},650);
+}
+function resetLt(){lti=0;ltv={A:0,D:0,L:0,T:0};renderLt();}
+renderLt();
+
+// ════════════════════════════════════════════════
+// GLOSARIO — 20 TÉRMINOS CON EJEMPLOS + QUIZ
+// ════════════════════════════════════════════════
+const GLOS = [
+  {
+    id:1, term:'Administración',
+    cat:'Proceso Adm.', icon:'⚙️',
+    def:'Proceso de planear, organizar, dirigir y controlar el uso de los recursos de una organización para alcanzar sus objetivos de manera eficiente y eficaz.',
+    example:'Copa Airlines administra más de 9,000 empleados, 100+ aeronaves y rutas a 80 destinos aplicando las 4 etapas del proceso administrativo para mantenerse como una de las aerolíneas más puntuales del mundo.',
+    clave:'Las 4 funciones: Planear · Organizar · Dirigir · Controlar'
+  },
+  {
+    id:2, term:'Planeación',
+    cat:'Proceso Adm.', icon:'🗺️',
+    def:'Primera etapa del proceso administrativo. Consiste en definir los objetivos de la organización y determinar los mejores medios para alcanzarlos, estableciendo estrategias, políticas, programas y presupuestos.',
+    example:'Super 99 planea cada año cuántas tiendas abrirá, qué productos ofrecerá, cuánto personal contratará y cuál será su presupuesto de marketing antes de ejecutar cualquier acción.',
+    clave:'Responde: ¿Qué queremos lograr? ¿Cómo? ¿Cuándo? ¿Con qué recursos?'
+  },
+  {
+    id:3, term:'Organización',
+    cat:'Proceso Adm.', icon:'🏗️',
+    def:'Segunda etapa del proceso administrativo. Consiste en distribuir y coordinar los recursos humanos, financieros y materiales para alcanzar los objetivos planificados. Define quién hace qué, con qué autoridad y en qué estructura.',
+    example:'Cable & Wireless Panamá divide su empresa en departamentos especializados: Redes, Atención al Cliente, TI y Finanzas. Cada área tiene un gerente con autoridad delegada y funciones específicas claramente definidas.',
+    clave:'Resultado visible: organigramas, manuales de funciones, departamentos'
+  },
+  {
+    id:4, term:'Control',
+    cat:'Proceso Adm.', icon:'🔍',
+    def:'Última etapa del proceso administrativo. Consiste en medir los resultados obtenidos, compararlos con los estándares planificados y aplicar acciones correctivas cuando se detectan desviaciones significativas.',
+    example:'El Banco General mide mensualmente la tasa de morosidad de sus préstamos. Si supera el estándar del 2%, activan un protocolo de cobranza preventiva y revisan las políticas de aprobación de créditos.',
+    clave:'Fases: Establecer normas → Medir → Comparar → Corregir'
+  },
+  {
+    id:5, term:'Dirección',
+    cat:'Proceso Adm.', icon:'🎯',
+    def:'Tercera etapa del proceso administrativo. Consiste en guiar, motivar y liderar al equipo humano para que ejecute las tareas asignadas con entusiasmo y alcancen los objetivos organizacionales.',
+    example:'El gerente de turno de McDonald\'s Panamá dirige a su equipo asignando estaciones, motivando durante el rush de almuerzo, resolviendo problemas en tiempo real y reconociendo el buen desempeño al final del turno.',
+    clave:'Elementos: Liderazgo · Motivación · Comunicación · Toma de decisiones · Supervisión'
+  },
+  {
+    id:6, term:'Organigrama',
+    cat:'Organización', icon:'📊',
+    def:'Representación gráfica de la estructura formal de una organización. Muestra los cargos existentes, los niveles jerárquicos, las relaciones de autoridad entre los puestos y los canales de comunicación formal.',
+    example:'La empresa Rodelag tiene un organigrama vertical donde el Presidente está en la cima, seguido de los Gerentes de área (Ventas, Finanzas, Operaciones), luego los Supervisores y finalmente el personal operativo.',
+    clave:'Tipos: Vertical · Horizontal · Circular · Mixto'
+  },
+  {
+    id:7, term:'Jerarquía',
+    cat:'Organización', icon:'👑',
+    def:'Principio de organización que establece una línea clara de autoridad desde los niveles directivos más altos hasta los operativos más bajos. Define quién tiene autoridad sobre quién dentro de la estructura organizacional.',
+    example:'En Super 99: Presidente → Gerente General → Gerentes de área → Supervisores de tienda → Cajeros y repositores. Cada nivel reporta al inmediato superior y tiene autoridad sobre el nivel inferior.',
+    clave:'Permite orden, claridad de mando y comunicación formal fluida'
+  },
+  {
+    id:8, term:'Delegación',
+    cat:'Organización', icon:'🤝',
+    def:'Proceso por el cual un gerente o directivo transfiere autoridad, responsabilidad y recursos a un subordinado para que pueda tomar decisiones y ejecutar tareas dentro de su área de competencia.',
+    example:'El Gerente General de Melo S.A. delega al Gerente de Ventas la autoridad para aprobar descuentos de hasta el 15% sin consultar. Esto agiliza el proceso comercial y permite al Gerente General concentrarse en decisiones estratégicas.',
+    clave:'Delegar no es perder el control, es multiplicar la capacidad gerencial'
+  },
+  {
+    id:9, term:'Liderazgo',
+    cat:'Dirección', icon:'🌟',
+    def:'Capacidad de influir positivamente sobre otras personas para que contribuyan de manera voluntaria y entusiasta al logro de los objetivos de la organización. Va más allá de la autoridad formal.',
+    example:'Cuando hubo un corte de luz en un hotel de Ciudad de Panamá, el gerente de turno no esperó instrucciones: reunió al equipo, asignó roles, comunicó a los huéspedes con tranquilidad y resolvió la crisis en 20 minutos. Eso es liderazgo en acción.',
+    clave:'Un gerente tiene autoridad por su cargo; un líder tiene influencia por su actitud'
+  },
+  {
+    id:10, term:'Motivación',
+    cat:'Dirección', icon:'💡',
+    def:'Fuerza interna que impulsa a las personas a iniciar y mantener un comportamiento orientado al logro de objetivos. Es el estado que mueve a alguien a actuar con energía, compromiso y persistencia.',
+    example:'La Autoridad del Canal de Panamá motiva a sus ingenieros con salarios competitivos, programas de capacitación internacional, reconocimiento por innovaciones y orgullo de trabajar en la obra de ingeniería más importante del mundo.',
+    clave:'Maslow: las personas se motivan por necesidades no satisfechas, de menor a mayor'
+  },
+  {
+    id:11, term:'Comunicación Vertical',
+    cat:'Comunicación', icon:'⬆️⬇️',
+    def:'Flujo de información entre personas de diferentes niveles jerárquicos de la organización. Puede ser descendente (de jefe a empleado: órdenes, políticas) o ascendente (de empleado a jefe: reportes, sugerencias).',
+    example:'Descendente: el Director de Recursos Humanos de Copa Airlines envía un comunicado oficial a todos los empleados anunciando los nuevos beneficios del seguro médico. Ascendente: los supervisores de rampa envían un reporte semanal de incidentes a la Gerencia de Operaciones.',
+    clave:'Canal formal · Sigue la cadena de mando · Base de la comunicación oficial'
+  },
+  {
+    id:12, term:'Comunicación Informal',
+    cat:'Comunicación', icon:'🗣️',
+    def:'Flujo de información que surge espontáneamente entre los empleados sin seguir los canales oficiales ni respetar la jerarquía. No es planificada y se basa en relaciones personales. También conocida como "radio bemba" o "radio pasillo".',
+    example:'En una empresa bancaria de Panamá, los empleados comenzaron a comentar en la cafetería que el banco iba a fusionarse con otro. El rumor se esparció en horas y generó ansiedad en todo el personal, aunque ningún directivo lo había confirmado.',
+    clave:'Rápida pero poco confiable · Puede distorsionar la información · Difícil de controlar'
+  },
+  {
+    id:13, term:'Presupuesto',
+    cat:'Control', icon:'💰',
+    def:'Plan numérico que expresa en términos financieros o de recursos (dinero, tiempo, materiales, espacio) los objetivos y actividades planificadas para un período determinado. Es la herramienta de control presupuestal más utilizada.',
+    example:'La empresa de construcción MECO Panamá elabora un presupuesto por proyecto que incluye: materiales ($250,000), mano de obra ($80,000), maquinaria ($40,000) y gastos administrativos ($15,000). Si el costo real supera el 5%, activan alertas de control.',
+    clave:'Tipos: ingresos · gastos · tiempo · espacio · materiales y productos'
+  },
+  {
+    id:14, term:'Desviación',
+    cat:'Control', icon:'📉',
+    def:'Diferencia numérica entre el desempeño real obtenido y el estándar o meta que se había planificado. Puede ser positiva (se superó la meta) o negativa (no se alcanzó la meta). Su análisis activa las acciones correctivas.',
+    example:'La meta de ventas de un vendedor de Farmacias Arrocha era $10,000 mensuales. Vendió $8,500. La desviación negativa es de -$1,500 (-15%). El supervisor analiza las causas: ¿faltó prospección? ¿el producto no tuvo demanda? ¿hubo problema de precios?',
+    clave:'Desviación = Resultado Real − Estándar Planificado'
+  },
+  {
+    id:15, term:'KPI',
+    cat:'Control', icon:'📊',
+    def:'Key Performance Indicator (Indicador Clave de Desempeño). Métrica cuantificable que permite medir el rendimiento de un proceso, área o persona en relación a sus objetivos específicos. Son la base del control empresarial moderno.',
+    example:'Los KPIs de atención al cliente de Claro Panamá incluyen: tiempo promedio de espera en tienda (meta: menos de 8 min), satisfacción del cliente (meta: 90%+), tasa de resolución en primer contacto (meta: 85%+) y tiempo de solución de reclamos (meta: 24 horas).',
+    clave:'Un buen KPI es: específico, medible, alcanzable, relevante y con plazo definido (SMART)'
+  },
+  {
+    id:16, term:'Auditoría',
+    cat:'Control', icon:'🔎',
+    def:'Examen sistemático, independiente y documentado de las actividades, registros, procesos y controles de una organización, realizado para verificar su funcionamiento, eficiencia y cumplimiento de normas y regulaciones.',
+    example:'La Contraloría General de la República de Panamá realiza auditorías operacionales a los hospitales del MINSA para verificar que los medicamentos estén correctamente almacenados, que los contratos se licitaron según la ley y que los fondos públicos se usaron correctamente.',
+    clave:'Tipos: interna (propia empresa) y externa (auditores independientes)'
+  },
+  {
+    id:17, term:'Eficiencia',
+    cat:'General', icon:'⚡',
+    def:'Capacidad de lograr los resultados u objetivos utilizando la menor cantidad posible de recursos (tiempo, dinero, materiales, energía). Se enfoca en el proceso: cómo se hacen las cosas.',
+    example:'La planta embotelladora de Cervecería Nacional en Panamá redujo el consumo de agua de 5 litros por litro de producto a 3.2 litros gracias a mejoras en su proceso productivo. Produce lo mismo con menos recursos = mayor eficiencia.',
+    clave:'Eficiencia = Hacer las cosas BIEN (con el mínimo de recursos)'
+  },
+  {
+    id:18, term:'Eficacia',
+    cat:'General', icon:'🎯',
+    def:'Capacidad de alcanzar los objetivos y resultados propuestos, independientemente de la cantidad de recursos utilizados. Se enfoca en el resultado: si se logró o no lo que se buscaba.',
+    example:'El equipo de la Selección de Panamá clasificó al Mundial 2018 (objetivo logrado = eficacia). No importa si el proceso fue difícil o costoso; lo que cuenta es que se alcanzó la meta de clasificación.',
+    clave:'Eficacia = Hacer las cosas CORRECTAS (lograr el objetivo propuesto)'
+  },
+  {
+    id:19, term:'Misión',
+    cat:'Planeación', icon:'🚀',
+    def:'Declaración que define el propósito fundamental de la organización: qué hace, para quién lo hace y por qué existe. Es la razón de ser de la empresa y orienta todas sus decisiones estratégicas y operativas.',
+    example:'Misión del Canal de Panamá: "Proveer un servicio de tránsito marítimo seguro, eficiente y competitivo, maximizando los beneficios para Panamá y sus clientes, y contribuyendo al desarrollo sostenible del país." Todo lo que hace el Canal apunta a este propósito.',
+    clave:'Responde: ¿Quiénes somos? ¿Qué hacemos? ¿Para quién? ¿Para qué existimos?'
+  },
+  {
+    id:20, term:'Visión',
+    cat:'Planeación', icon:'🔭',
+    def:'Declaración que describe el estado futuro deseado de la organización: hacia dónde se dirige, qué quiere llegar a ser en el largo plazo y cuál es su aspiración más ambiciosa. Inspira y orienta la planeación estratégica.',
+    example:'Visión de Copa Airlines: "Ser la aerolínea líder en conectividad en las Américas, reconocida por la excelencia en el servicio, la seguridad operacional y la generación de valor para todos los actores del sector." Esta visión guía todas sus inversiones y estrategias a largo plazo.',
+    clave:'Responde: ¿Qué queremos ser en el futuro? ¿Hacia dónde vamos?'
+  }
+];
+
+// Category color map
+const CAT_COLORS = {
+  'Proceso Adm.':'var(--neon-cyan)',
+  'Organización':'var(--neon-purple)',
+  'Dirección':'var(--neon-pink)',
+  'Comunicación':'var(--neon-green)',
+  'Control':'var(--neon-yellow)',
+  'General':'#7eb8ff',
+  'Planeación':'#00ccff'
+};
+
+// Build category filter buttons
+function buildCats(){
+  const cats = [...new Set(GLOS.map(g=>g.cat))];
+  const cDiv = document.getElementById('glosCats');
+  const allBtn = makeTagBtn('TODOS', true, ()=>filterGlos(''));
+  cDiv.appendChild(allBtn);
+  cats.forEach(c=>{
+    cDiv.appendChild(makeTagBtn(c, false, ()=>{ document.getElementById('glosSearch').value=''; filterGlosByCat(c); }));
+  });
+}
+function makeTagBtn(label, active, cb){
+  const b = document.createElement('button');
+  b.textContent = label;
+  b.dataset.label = label;
+  b.style.cssText = `font-family:var(--font-game);font-size:.62rem;letter-spacing:1.5px;text-transform:uppercase;padding:.28rem .8rem;border-radius:4px;border:1px solid ${active?'var(--neon-cyan)':'rgba(255,255,255,.12)'};background:${active?'rgba(0,255,247,.1)':'rgba(255,255,255,.03)'};color:${active?'var(--neon-cyan)':'var(--muted)'};cursor:pointer;transition:all .2s;`;
+  b.onclick = ()=>{ document.querySelectorAll('#glosCats button').forEach(x=>{x.style.borderColor='rgba(255,255,255,.12)';x.style.background='rgba(255,255,255,.03)';x.style.color='var(--muted)';}); b.style.borderColor='var(--neon-cyan)';b.style.background='rgba(0,255,247,.1)';b.style.color='var(--neon-cyan)'; cb(); };
+  return b;
+}
+function filterGlosByCat(cat){
+  renderGlos(GLOS.filter(g=>g.cat===cat));
+}
+function filterGlos(q){
+  const s=q.toLowerCase().trim();
+  if(!s){renderGlos(GLOS);return;}
+  renderGlos(GLOS.filter(g=>g.term.toLowerCase().includes(s)||g.def.toLowerCase().includes(s)||g.example.toLowerCase().includes(s)||g.cat.toLowerCase().includes(s)));
+}
+
+function renderGlos(data){
+  const grid = document.getElementById('glosGrid');
+  document.getElementById('glosCount').textContent = data.length;
+  if(!data.length){grid.innerHTML='<p style="color:var(--muted);font-family:var(--font-game);letter-spacing:1px;">SIN RESULTADOS</p>';return;}
+  grid.innerHTML = data.map((g,i)=>{
+    const cc = CAT_COLORS[g.cat]||'var(--neon-cyan)';
+    return `
+    <div style="background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);border-left:3px solid ${cc};border-radius:0 12px 12px 0;padding:0;overflow:hidden;transition:all .2s;" onmouseenter="this.style.background='rgba(255,255,255,.045)';this.style.borderLeftColor='${cc}'" onmouseleave="this.style.background='rgba(255,255,255,.025)'">
+      <!-- TERM HEADER -->
+      <div style="display:flex;align-items:center;gap:1rem;padding:1.2rem 1.5rem;cursor:pointer;user-select:none;" onclick="toggleGlosTerm('gt${g.id}')">
+        <span style="font-size:1.6rem;filter:drop-shadow(0 0 6px ${cc}44);">${g.icon}</span>
+        <div style="flex:1;">
+          <div style="display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;">
+            <span style="font-family:var(--font-game);font-weight:700;font-size:1rem;color:var(--text);">${String(i+1).padStart(2,'0')}. ${g.term}</span>
+            <span style="font-family:var(--font-game);font-size:.58rem;letter-spacing:1.5px;text-transform:uppercase;padding:.18rem .65rem;border-radius:4px;background:${cc}18;color:${cc};border:1px solid ${cc}33;">${g.cat}</span>
+          </div>
+          <div style="font-size:.8rem;color:var(--muted);margin-top:.2rem;line-height:1.4;">${g.def.substring(0,90)}...</div>
+        </div>
+        <span id="arr${g.id}" style="color:${cc};font-size:.8rem;transition:transform .3s;flex-shrink:0;">▼</span>
+      </div>
+      <!-- EXPANDED CONTENT -->
+      <div id="gt${g.id}" style="display:none;border-top:1px solid rgba(255,255,255,.05);padding:1.2rem 1.5rem 1.5rem 4.5rem;">
+        <div style="margin-bottom:1rem;">
+          <div style="font-family:var(--font-game);font-size:.6rem;letter-spacing:2px;color:${cc};margin-bottom:.4rem;text-transform:uppercase;">📌 DEFINICIÓN COMPLETA</div>
+          <p style="font-size:.9rem;color:var(--text);line-height:1.75;">${g.def}</p>
+        </div>
+        <div style="background:rgba(255,255,255,.03);border-radius:8px;padding:1rem 1.2rem;margin-bottom:.9rem;border-left:2px solid ${cc}44;">
+          <div style="font-family:var(--font-game);font-size:.6rem;letter-spacing:2px;color:var(--neon-green);margin-bottom:.4rem;text-transform:uppercase;">🇵🇦 EJEMPLO REAL EN PANAMÁ</div>
+          <p style="font-size:.88rem;color:var(--muted);line-height:1.75;">${g.example}</p>
+        </div>
+        <div style="display:inline-flex;align-items:center;gap:.5rem;background:${cc}0d;border:1px solid ${cc}22;border-radius:6px;padding:.4rem 1rem;">
+          <span style="color:${cc};font-size:.8rem;">💎</span>
+          <span style="font-family:var(--font-game);font-size:.7rem;color:${cc};letter-spacing:.5px;">${g.clave}</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function toggleGlosTerm(id){
+  const el = document.getElementById(id);
+  const gid = id.replace('gt','');
+  const arr = document.getElementById('arr'+gid);
+  const open = el.style.display==='none';
+  el.style.display = open?'block':'none';
+  arr.style.transform = open?'rotate(180deg)':'rotate(0)';
+}
+
+buildCats();
+renderGlos(GLOS);
+
+// ════════════ GLOSARIO QUIZ ════════════
+const QZ_QUESTIONS = [
+  {type:'DEF→TERM',q:'¿Qué término describe el proceso completo de planear, organizar, dirigir y controlar los recursos de una empresa?',opts:['Gestión Comercial','Administración','Supervisión','Contabilidad'],ans:1,exp:'La Administración engloba las 4 funciones básicas del proceso administrativo.'},
+  {type:'TERM→DEF',q:'¿Qué es la PLANEACIÓN en el proceso administrativo?',opts:['Medir resultados y corregir desviaciones','Distribuir tareas entre el personal','Definir objetivos y las estrategias para alcanzarlos','Guiar y motivar al equipo humano'],ans:2,exp:'La Planeación es la primera etapa: define qué se quiere lograr y cómo lograrlo.'},
+  {type:'ESCENARIO',q:'Super 99 divide su empresa en departamentos de Ventas, Finanzas, Logística y RRHH, asignando un gerente a cada área. ¿Qué función administrativa está aplicando?',opts:['Planeación','Control','Organización','Dirección'],ans:2,exp:'La Organización distribuye tareas, crea departamentos y define la estructura empresarial.'},
+  {type:'EJEMPLO',q:'El Banco General compara mensualmente su tasa de morosidad real con el estándar del 2% y activa correcciones si se supera. ¿Qué etapa del proceso administrativo aplica?',opts:['Planeación','Organización','Dirección','Control'],ans:3,exp:'El Control mide resultados reales y los compara con los estándares planificados.'},
+  {type:'DEF→TERM',q:'Representación gráfica que muestra los cargos, niveles jerárquicos y relaciones de autoridad en una empresa. ¿Cómo se llama?',opts:['Manual de Funciones','Plan Estratégico','Organigrama','Presupuesto'],ans:2,exp:'El Organigrama es el mapa visual de la estructura formal de la organización.'},
+  {type:'TERM→DEF',q:'¿Qué es la DELEGACIÓN en administración?',opts:['Transferir autoridad a un subordinado para tomar decisiones','Establecer metas para el equipo','Comunicar información a todos los niveles','Evaluar el desempeño de los empleados'],ans:0,exp:'Delegar es transferir autoridad y responsabilidad a niveles inferiores para agilizar la gestión.'},
+  {type:'ESCENARIO',q:'En la cafetería del Banco Nacional, empleados comentan que habrá despidos, aunque ningún directivo lo confirmó. ¿Qué tipo de comunicación se está produciendo?',opts:['Comunicación Vertical Descendente','Comunicación Lateral Formal','Comunicación Informal','Comunicación Ascendente'],ans:2,exp:'La Comunicación Informal surge espontáneamente sin seguir canales oficiales. También llamada "radio bemba".'},
+  {type:'DEF→TERM',q:'Capacidad de influir positivamente en otras personas para que contribuyan voluntariamente al logro de los objetivos organizacionales.',opts:['Supervisión','Autoridad','Liderazgo','Control'],ans:2,exp:'El Liderazgo va más allá de la autoridad formal: es influencia basada en actitud y ejemplo.'},
+  {type:'EJEMPLO',q:'Copa Airlines mide puntualidad, satisfacción del cliente y costo por milla. Estas métricas cuantificables que comparan el desempeño con las metas se llaman:',opts:['Estándares de Calidad','KPIs (Indicadores Clave de Desempeño)','Presupuesto de Ingresos','Normas Internas'],ans:1,exp:'Los KPIs son métricas específicas y medibles que indican si se están alcanzando los objetivos.'},
+  {type:'TERM→DEF',q:'¿Cuál es la diferencia entre EFICIENCIA y EFICACIA?',opts:['Son exactamente lo mismo en administración','Eficiencia = lograr el objetivo; Eficacia = usar pocos recursos','Eficiencia = usar bien los recursos; Eficacia = lograr el objetivo','Eficiencia aplica solo a producción; Eficacia solo a ventas'],ans:2,exp:'Eficiencia = hacer las cosas BIEN (mínimo de recursos). Eficacia = hacer las cosas CORRECTAS (alcanzar el objetivo).'},
+  {type:'ESCENARIO',q:'La empresa MECO elabora un plan que proyecta $250,000 en materiales, $80,000 en mano de obra y $40,000 en maquinaria para un proyecto. Este documento se llama:',opts:['Organigrama de costos','Presupuesto del proyecto','Plan de dirección','Auditoría preventiva'],ans:1,exp:'El Presupuesto es el plan numérico que expresa en términos financieros los recursos necesarios para un período o proyecto.'},
+  {type:'DEF→TERM',q:'Examen sistemático e independiente de las actividades y registros de una empresa para verificar su funcionamiento y cumplimiento de normas.',opts:['Control Concurrente','Auditoría','Supervisión Personal','Evaluación de Desempeño'],ans:1,exp:'La Auditoría es una herramienta formal de control no presupuestal que examina procesos y registros.'},
+  {type:'EJEMPLO',q:'El Gerente General de Melo S.A. le da al Gerente de Ventas la capacidad de aprobar descuentos hasta 15% sin consultar. Esta acción aplica el principio de:',opts:['Unidad de Mando','División del Trabajo','Delegación','Coordinación'],ans:2,exp:'La Delegación transfiere autoridad y responsabilidad a subordinados para agilizar la gestión empresarial.'},
+  {type:'TERM→DEF',q:'¿Qué establece la MISIÓN de una empresa?',opts:['El objetivo de ventas para el año siguiente','El propósito fundamental: qué hace, para quién y por qué existe','Las normas de comportamiento del personal','El presupuesto anual de operaciones'],ans:1,exp:'La Misión define la razón de ser de la empresa: su propósito fundamental y los valores que la guían.'},
+  {type:'ESCENARIO',q:'La Cervecería Nacional redujo el consumo de agua de 5 litros a 3.2 litros por litro de producto producido. Esto es un ejemplo de:',opts:['Mayor eficacia','Mayor eficiencia','Mejor planeación','Control de calidad'],ans:1,exp:'Producir lo mismo con menos recursos es eficiencia: hacer las cosas BIEN optimizando el uso de lo disponible.'},
+  {type:'DEF→TERM',q:'Diferencia entre el desempeño real obtenido y el estándar que se había planificado, que puede ser positiva o negativa.',opts:['Presupuesto','Estándar','Desviación','Varianza Financiera'],ans:2,exp:'La Desviación = Resultado Real − Estándar. Activa las acciones correctivas cuando es significativa.'},
+  {type:'ESCENARIO',q:'El Director de RRHH de Copa Airlines envía un comunicado oficial a todos los empleados sobre los nuevos beneficios del seguro médico. ¿Qué tipo de comunicación es?',opts:['Comunicación Informal','Comunicación Lateral','Comunicación Vertical Descendente','Comunicación No Verbal'],ans:2,exp:'Comunicación Vertical Descendente: fluye de un nivel superior (Director) hacia niveles inferiores (todos los empleados).'},
+  {type:'TERM→DEF',q:'¿Qué es la VISIÓN de una empresa?',opts:['El presupuesto de inversiones a largo plazo','La descripción del estado futuro deseado de la organización','La lista de productos y servicios que ofrece','El manual de procedimientos internos'],ans:1,exp:'La Visión describe hacia dónde va la empresa en el futuro y cuál es su aspiración más ambiciosa a largo plazo.'},
+  {type:'EJEMPLO',q:'Un vendedor tenía meta de $10,000/mes. Vendió $8,500. ¿Qué debe hacer el supervisor como función de control?',opts:['Ignorarlo porque la diferencia es pequeña','Solo registrarlo en el acta mensual','Analizar las causas y aplicar acciones correctivas','Esperar al cierre del año para evaluar'],ans:2,exp:'El control exige analizar las desviaciones y aplicar correcciones. La inacción perpetúa los problemas.'},
+  {type:'DEF→TERM',q:'Fuerza interna que impulsa a las personas a actuar con energía y compromiso hacia el logro de sus objetivos. Elemento esencial de la función de Dirección.',opts:['Supervisión','Autoridad Formal','Motivación','Delegación'],ans:2,exp:'La Motivación es el motor humano. Sin ella, los empleados hacen lo mínimo. Con ella, dan más de lo esperado.'}
+];
+
+let qzIdx=0, qzScore=0, qzCorrect=0, qzWrong=0, qzAnswered=false;
+
+function showGlosQuiz(){
+  document.getElementById('glosQuizSection').style.display='block';
+  document.getElementById('glosQuizSection').scrollIntoView({behavior:'smooth',block:'start'});
+  qzIdx=0;qzScore=0;qzCorrect=0;qzWrong=0;
+  buildQzDots();
+  renderQz();
+}
+
+function buildQzDots(){
+  const d=document.getElementById('qzDots');
+  d.innerHTML=QZ_QUESTIONS.map((_,i)=>`<div id="qd${i}" style="width:22px;height:6px;border-radius:3px;background:rgba(255,255,255,.08);transition:all .3s;"></div>`).join('');
+}
+
+function renderQz(){
+  document.getElementById('qzBox').style.display='block';
+  document.getElementById('qzResults').style.display='none';
+  updateQzStats();
+
+  const q=QZ_QUESTIONS[qzIdx];
+  const typeColors={'DEF→TERM':'var(--neon-cyan)','TERM→DEF':'var(--neon-purple)','ESCENARIO':'var(--neon-yellow)','EJEMPLO':'var(--neon-green)'};
+  const typeLabels={'DEF→TERM':'DEFINICIÓN → IDENTIFICA EL TÉRMINO','TERM→DEF':'TÉRMINO → ELIGE LA DEFINICIÓN','ESCENARIO':'ESCENARIO REAL → ¿QUÉ APLICA?','EJEMPLO':'EJEMPLO → IDENTIFICA EL CONCEPTO'};
+
+  document.getElementById('qzType').style.color = typeColors[q.type]||'var(--neon-cyan)';
+  document.getElementById('qzType').textContent = typeLabels[q.type]||q.type;
+  document.getElementById('qzQ').textContent = q.q;
+
+  const opts = document.getElementById('qzOpts');
+  opts.innerHTML = q.opts.map((o,i)=>`
+    <button onclick="answerQz(${i},this)"
+      style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:.9rem 1.2rem;cursor:pointer;font-size:.88rem;text-align:left;color:var(--text);transition:all .2s;font-family:var(--font-body);letter-spacing:.2px;width:100%;"
+      onmouseenter="if(!this.classList.contains('answered'))this.style.background='rgba(0,255,247,.07)';this.style.borderColor='rgba(0,255,247,.35)'"
+      onmouseleave="if(!this.classList.contains('answered'))this.style.background='rgba(255,255,255,.03)';if(!this.classList.contains('answered'))this.style.borderColor='rgba(255,255,255,.08)'">
+      <span style="font-family:var(--font-game);font-size:.7rem;color:var(--muted);margin-right:.6rem;">${['A','B','C','D'][i]})</span>${o}
+    </button>`).join('');
+
+  document.getElementById('qzFb').style.display='none';
+  document.getElementById('qzNextBtn').style.display='none';
+  qzAnswered=false;
+}
+
+function answerQz(i,btn){
+  if(qzAnswered)return;
+  qzAnswered=true;
+  const q=QZ_QUESTIONS[qzIdx];
+  const allBtns=document.querySelectorAll('#qzOpts button');
+  allBtns.forEach(b=>b.classList.add('answered'));
+
+  const correct=(i===q.ans);
+  if(correct){
+    qzScore+=10;qzCorrect++;
+    btn.style.background='rgba(57,255,20,.15)';btn.style.borderColor='var(--neon-green)';btn.style.color='var(--neon-green)';
+    document.getElementById('qd'+qzIdx).style.background='var(--neon-green)';
+  } else {
+    qzWrong++;
+    btn.style.background='rgba(255,45,120,.12)';btn.style.borderColor='var(--neon-pink)';btn.style.color='var(--neon-pink)';
+    allBtns[q.ans].style.background='rgba(57,255,20,.15)';allBtns[q.ans].style.borderColor='var(--neon-green)';allBtns[q.ans].style.color='var(--neon-green)';
+    document.getElementById('qd'+qzIdx).style.background='var(--neon-pink)';
+  }
+
+  const fb=document.getElementById('qzFb');
+  fb.style.display='block';
+  fb.style.background=correct?'rgba(57,255,20,.07)':'rgba(255,45,120,.07)';
+  fb.style.border=`1px solid ${correct?'rgba(57,255,20,.25)':'rgba(255,45,120,.25)'}`;
+  fb.style.color=correct?'var(--neon-green)':'var(--neon-pink)';
+  fb.innerHTML=`<strong>${correct?'✅ ¡CORRECTO! +10 puntos':'❌ INCORRECTO'}</strong><br><span style="color:var(--text);font-size:.84rem;">${q.exp}</span>`;
+
+  updateQzStats();
+  document.getElementById('qzNextBtn').style.display='block';
+  if(qzIdx===QZ_QUESTIONS.length-1)document.getElementById('qzNextBtn').textContent='VER RESULTADO 🏆';
+}
+
+function nextQz(){
+  qzIdx++;
+  if(qzIdx>=QZ_QUESTIONS.length){showQzResults();return;}
+  renderQz();
+}
+
+function updateQzStats(){
+  document.getElementById('qzScore').textContent=qzScore;
+  document.getElementById('qzCorrect').textContent=qzCorrect;
+  document.getElementById('qzWrong').textContent=qzWrong;
+  document.getElementById('qzNum').textContent=`${Math.min(qzIdx+1,20)}/20`;
+}
+
+function showQzResults(){
+  document.getElementById('qzBox').style.display='none';
+  const res=document.getElementById('qzResults');
+  res.style.display='block';
+  const pct=Math.round((qzCorrect/20)*100);
+  let emoji,title,msg;
+  if(pct>=90){emoji='🏆';title='MAESTRO EMPRESARIAL';msg=`¡Increíble! ${qzCorrect}/20 respuestas correctas. Dominas el vocabulario de Gestión Empresarial. ¡Estás listo para el examen de MEDUCA!`;}
+  else if(pct>=70){emoji='🎯';title='GERENTE EN FORMACIÓN';msg=`¡Muy bien! ${qzCorrect}/20 correctas. Tienes una base sólida. Repasa los términos que fallaste y vuelve a intentarlo para alcanzar la perfección.`;}
+  else if(pct>=50){emoji='📚';title='APRENDIZ AVANZADO';msg=`${qzCorrect}/20 correctas. Vas por buen camino. Te recomendamos repasar el glosario, especialmente los términos de Control y Organización.`;}
+  else{emoji='💪';title='SIGUE ESTUDIANDO';msg=`${qzCorrect}/20 correctas. No te rindas. Vuelve al glosario, lee cada término con su ejemplo y luego intenta el quiz de nuevo. ¡Tú puedes!`;}
+
+  document.getElementById('qzResEmoji').textContent=emoji;
+  document.getElementById('qzResTitle').style.background=`linear-gradient(90deg,var(--neon-cyan),var(--neon-purple))`;
+  document.getElementById('qzResTitle').style.webkitBackgroundClip='text';
+  document.getElementById('qzResTitle').style.webkitTextFillColor='transparent';
+  document.getElementById('qzResTitle').textContent=title;
+  document.getElementById('qzResScore').textContent=`${qzScore} PUNTOS · ${pct}% DE ACIERTO`;
+  document.getElementById('qzResMsg').textContent=msg;
+  res.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function restartQz(){
+  qzIdx=0;qzScore=0;qzCorrect=0;qzWrong=0;
+  buildQzDots();
+  document.getElementById('qzResults').style.display='none';
+  document.getElementById('qzBox').style.display='block';
+  renderQz();
+}
+
+</script>
+</body>
+</html>
